@@ -1,0 +1,65 @@
+name: Backfill
+
+# The deep archive is roughly 1,250 region-months and OSMC answers slowly.
+# Running it on a laptop saturates a personal connection for days. This chips
+# away at it nightly on borrowed compute, bounded so each run finishes, and
+# resumable so nothing is repeated.
+
+on:
+  schedule:
+    - cron: '40 2 * * *'     # nightly, 02:40 UTC
+  workflow_dispatch:
+    inputs:
+      start_year:
+        description: 'Earliest year to fetch'
+        default: '2018'
+      max_minutes:
+        description: 'Stop launching new work after this many minutes'
+        default: '240'
+
+concurrency:
+  group: backfill
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Rebuild the database from the CSV shards
+        run: python3 build/csv_io.py load
+
+      - name: Fetch another slice of the record
+        run: |
+          python3 build/backfill_osmc.py \
+            --registry sense/ocean_stations.json \
+            --start-year "${{ github.event.inputs.start_year || '2018' }}" \
+            --workers 4 \
+            --max-minutes "${{ github.event.inputs.max_minutes || '240' }}"
+
+      - name: Refresh the sea ice record
+        run: python3 build/fetch_sea_ice.py
+
+      - name: Export to CSV
+        run: python3 build/csv_io.py export
+
+      - name: Commit the new rows
+        run: |
+          git config user.name "SOLARIS"
+          git config user.email "solarlovesong@gmail.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "no new data"
+          else
+            git commit -m "archive: $(date -u +'%Y-%m-%d') slice"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi

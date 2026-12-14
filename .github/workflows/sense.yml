@@ -1,0 +1,51 @@
+name: Sense
+
+# SOLARIS's perception used to depend on a laptop being open. The history has
+# 125 missing calendar days, and those are the days the laptop was shut. This
+# runs the same code in the cloud so the listening continues when nobody is
+# at the machine.
+
+on:
+  schedule:
+    - cron: '7 * * * *'      # hourly, at :07
+  workflow_dispatch:
+
+concurrency:
+  group: sense
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sense:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Listen
+        env:
+          SOLARIS_HOME: ${{ github.workspace }}/live/state
+          SOLARIS_VAULT: ${{ github.workspace }}/live/vault
+          SOLARIS_MEMORY: ${{ github.workspace }}/live
+        run: |
+          mkdir -p "$SOLARIS_HOME" "$SOLARIS_VAULT" "$SOLARIS_MEMORY"
+          python3 sense/ocean_fetch.py --all
+
+      - name: Commit what was heard
+        run: |
+          git config user.name "SOLARIS"
+          git config user.email "solarlovesong@gmail.com"
+          git add live/
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git commit -m "ocean state $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi

@@ -1,0 +1,16 @@
+{
+  "_note": "Named reefs monitored for thermal stress via NOAA Coral Reef Watch.",
+  "_citation": "NOAA Coral Reef Watch Program",
+  "reefs": [
+    {"id": "gbr_central", "name": "Great Barrier Reef · Central", "lat": -18.28, "lon": 147.7},
+    {"id": "gbr_far_north", "name": "Great Barrier Reef · Far North", "lat": -13.5, "lon": 143.9},
+    {"id": "hawaii_maui", "name": "Hawaii · Maui West", "lat": 20.85, "lon": -156.68},
+    {"id": "florida_keys", "name": "Florida Keys · Middle", "lat": 24.85, "lon": -80.75},
+    {"id": "palau", "name": "Palau · Rock Islands", "lat": 7.30, "lon": 134.42},
+    {"id": "belize_barrier", "name": "Belize Barrier Reef · Central", "lat": 17.20, "lon": -87.53},
+    {"id": "maldives_ari", "name": "Maldives · Ari Atoll", "lat": 3.85, "lon": 72.85},
+    {"id": "chagos", "name": "Chagos · Diego Garcia", "lat": -7.30, "lon": 72.42},
+    {"id": "raja_ampat", "name": "Raja Ampat · Indonesia", "lat": -0.55, "lon": 130.60},
+    {"id": "red_sea_north", "name": "Red Sea · Gulf of Aqaba", "lat": 28.50, "lon": 34.60}
+  ]
+}

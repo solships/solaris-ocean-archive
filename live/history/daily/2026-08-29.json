@@ -1,0 +1,194 @@
+{
+  "date": "2026-08-29",
+  "readings_count": 1,
+  "first_reading": "2026-08-29T00:01:21.012044-07:00",
+  "last_reading": "2026-08-29T00:01:21.012044-07:00",
+  "regions": {
+    "arctic_bering": {
+      "name": "Arctic & Bering Sea",
+      "water_temp_avg": {
+        "avg": 12.12,
+        "max": 12.12,
+        "min": 12.12
+      },
+      "wind_speed_avg": {
+        "avg": 8.8,
+        "max": 8.8,
+        "min": 8.8
+      },
+      "pressure_avg": {
+        "avg": 1016.7,
+        "max": 1016.7,
+        "min": 1016.7
+      }
+    },
+    "deep_pacific": {
+      "name": "Deep Pacific",
+      "water_temp_avg": {
+        "avg": 19.1,
+        "max": 19.1,
+        "min": 19.1
+      },
+      "wind_speed_avg": {
+        "avg": 5.33,
+        "max": 5.33,
+        "min": 5.33
+      },
+      "pressure_avg": {
+        "avg": 1023.5,
+        "max": 1023.5,
+        "min": 1023.5
+      }
+    },
+    "indian_ocean": {
+      "name": "Indian Ocean",
+      "water_temp_avg": {
+        "avg": 29.5,
+        "max": 29.5,
+        "min": 29.5
+      },
+      "wind_speed_avg": {
+        "avg": 8.0,
+        "max": 8.0,
+        "min": 8.0
+      }
+    },
+    "mediterranean": {
+      "name": "Mediterranean",
+      "water_temp_avg": {
+        "avg": 20.5,
+        "max": 20.5,
+        "min": 20.5
+      },
+      "wind_speed_avg": {
+        "avg": 15.4,
+        "max": 15.4,
+        "min": 15.4
+      },
+      "pressure_avg": {
+        "avg": 1007.8,
+        "max": 1007.8,
+        "min": 1007.8
+      }
+    },
+    "north_atlantic": {
+      "name": "North Atlantic",
+      "wave_height_avg": {
+        "avg": 1.7,
+        "max": 1.7,
+        "min": 1.7
+      },
+      "water_temp_avg": {
+        "avg": 21.96,
+        "max": 21.96,
+        "min": 21.96
+      },
+      "wind_speed_avg": {
+        "avg": 5.91,
+        "max": 5.91,
+        "min": 5.91
+      },
+      "pressure_avg": {
+        "avg": 1012.1,
+        "max": 1012.1,
+        "min": 1012.1
+      },
+      "tide_level": {
+        "avg": 0.18,
+        "max": 0.18,
+        "min": 0.18
+      },
+      "wave_height_peak": 2.5
+    },
+    "northeast_pacific": {
+      "name": "Northeast Pacific",
+      "wave_height_avg": {
+        "avg": 1.6,
+        "max": 1.6,
+        "min": 1.6
+      },
+      "water_temp_avg": {
+        "avg": 16.71,
+        "max": 16.71,
+        "min": 16.71
+      },
+      "wind_speed_avg": {
+        "avg": 6.09,
+        "max": 6.09,
+        "min": 6.09
+      },
+      "pressure_avg": {
+        "avg": 1015.0,
+        "max": 1015.0,
+        "min": 1015.0
+      },
+      "tide_level": {
+        "avg": 1.8,
+        "max": 1.8,
+        "min": 1.8
+      },
+      "wave_height_peak": 1.6
+    },
+    "northwest_pacific": {
+      "name": "Northwest Pacific"
+    },
+    "south_atlantic": {
+      "name": "South Atlantic",
+      "wind_speed_avg": {
+        "avg": 7.9,
+        "max": 7.9,
+        "min": 7.9
+      }
+    },
+    "southeast_pacific": {
+      "name": "Southeast Pacific"
+    },
+    "southern_ocean": {
+      "name": "Southern Ocean"
+    },
+    "southwest_pacific": {
+      "name": "Southwest Pacific"
+    },
+    "tropical_atlantic": {
+      "name": "Tropical Atlantic",
+      "water_temp_avg": {
+        "avg": 29.96,
+        "max": 29.96,
+        "min": 29.96
+      },
+      "wind_speed_avg": {
+        "avg": 6.2,
+        "max": 6.2,
+        "min": 6.2
+      },
+      "pressure_avg": {
+        "avg": 1013.8,
+        "max": 1013.8,
+        "min": 1013.8
+      }
+    },
+    "tropical_pacific": {
+      "name": "Tropical Pacific",
+      "water_temp_avg": {
+        "avg": 25.38,
+        "max": 25.38,
+        "min": 25.38
+      },
+      "wind_speed_avg": {
+        "avg": 6.4,
+        "max": 6.4,
+        "min": 6.4
+      },
+      "pressure_avg": {
+        "avg": 1015.0,
+        "max": 1015.0,
+        "min": 1015.0
+      },
+      "tide_level": {
+        "avg": 0.25,
+        "max": 0.25,
+        "min": 0.25
+      }
+    }
+  }
+}

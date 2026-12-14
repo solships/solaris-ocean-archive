@@ -1,0 +1,249 @@
+"""Health audit for the whole SOLARIS listening system.
+
+Every failure found on 2026-12-14 was invisible: nothing checked, so nothing
+reported. Twenty-eight stations had returned 404 for ten months. The public
+site was pinned to a build eight days stale. A laptop daemon was publishing
+bulletins describing an ocean it had zero readings from. The domain was
+suspended over an unclicked email. None of it surfaced on its own.
+
+This runs in the cloud on a schedule and writes a report that can be read at
+any time, by anyone, without being at the laptop. It is deliberately blunt:
+it states what is wrong, and when nothing is wrong it says that plainly
+rather than saying nothing.
+
+Exit code 1 if any CRITICAL check fails, so CI turns red.
+"""
+
+import json
+import os
+import socket
+import ssl
+import sqlite3
+import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..")
+UA = {"User-Agent": "solaris-audit/1.0"}
+NOW = datetime.now(timezone.utc)
+
+SITE = "https://currentsolaris.vercel.app"
+DOMAIN = "currentsolaris.com"
+NDBC = "https://www.ndbc.noaa.gov/data/realtime2/{}.txt"
+OSMC = "https://osmc.noaa.gov/erddap/tabledap/OSMC_Points.csv"
+ORCA_BUCKET = "https://s3-us-west-2.amazonaws.com/audio-orcasound-net"
+ORCA_NODES = ["rpi_orcasound_lab", "rpi_bush_point", "rpi_port_townsend",
+              "rpi_north_sjc", "rpi_andrews_bay", "rpi_sunset_bay",
+              "rpi_point_robinson", "rpi_mast_center", "das_haro_strait",
+              "rpi_lehmkuhl"]
+
+results = []
+
+
+def check(name, level, ok, detail):
+    results.append({"name": name, "level": level, "ok": ok, "detail": detail})
+    mark = "ok  " if ok else ("FAIL" if level == "critical" else "warn")
+    print(f"  [{mark}] {name}: {detail}", flush=True)
+
+
+def get(url, timeout=45):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read()
+
+
+# --- the public face -------------------------------------------------------
+
+def check_site():
+    try:
+        body = get(SITE, 40).decode("utf-8", "replace")
+        check("site reachable", "critical", True, f"{SITE} responded")
+    except Exception as e:
+        check("site reachable", "critical", False, f"{SITE} unreachable: {type(e).__name__}")
+        return
+    today = NOW.strftime("%Y-%m-%d")
+    yest = (NOW - timedelta(days=1)).strftime("%Y-%m-%d")
+    fresh = today in body or yest in body
+    check("site shows a current bulletin", "critical", fresh,
+          "today's or yesterday's date present" if fresh
+          else "no recent date on the homepage; the alias may be pinned to a stale build")
+
+
+PARKING_MARKERS = ("verify-contact-details", "failed-whois-verification",
+                   "suspended", "pendingdelete")
+
+
+def check_domain():
+    """Does the domain actually serve the site?
+
+    Resolution alone is not evidence. A suspended Namecheap domain still
+    resolves: the registrar points it at a parking IP through nameservers
+    named verify-contact-details and failed-whois-verification. A check that
+    only calls getaddrinfo reports a dead domain as healthy, which is the
+    exact failure this audit exists to catch, so it has to connect and read.
+    """
+    try:
+        socket.getaddrinfo(DOMAIN, 443)
+    except Exception:
+        check("domain serves the site", "warn", False,
+              f"{DOMAIN} does not resolve at all")
+        return
+
+    # Nameservers first: they name the reason out loud when it is a suspension.
+    ns_hint = ""
+    try:
+        import subprocess
+        ns = subprocess.run(["dig", "+short", "NS", DOMAIN], capture_output=True,
+                            text=True, timeout=20).stdout.lower()
+        if any(m in ns for m in PARKING_MARKERS):
+            ns_hint = (" The nameservers read "
+                       + ", ".join(sorted({m for m in PARKING_MARKERS if m in ns}))
+                       + ", so the registrar has suspended it pending ICANN "
+                         "contact verification. Click the Namecheap email, then "
+                         "point an A record at 76.76.21.21.")
+    except Exception:
+        pass
+
+    try:
+        body = get(f"https://{DOMAIN}", 25).decode("utf-8", "replace")
+    except Exception as e:
+        check("domain serves the site", "warn", False,
+              f"{DOMAIN} resolves but will not serve: {type(e).__name__}.{ns_hint}")
+        return
+
+    ours = "SOLARIS" in body
+    check("domain serves the site", "warn", ours,
+          f"{DOMAIN} serves the site" if ours
+          else f"{DOMAIN} answers but the content is not ours; likely a parking page.{ns_hint}")
+
+
+# --- the instruments -------------------------------------------------------
+
+def check_stations():
+    reg = json.load(open(os.path.join(ROOT, "sense", "ocean_stations.json")))
+    buoys = [(r["name"], b["id"]) for r in reg["regions"] for b in r.get("buoys", [])]
+
+    def one(entry):
+        _region, sid = entry
+        try:
+            get(NDBC.format(sid), 30)
+            return sid, True
+        except Exception:
+            return sid, False
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        res = list(ex.map(one, buoys))
+    dead = [s for s, alive in res if not alive]
+    alive = len(res) - len(dead)
+    check("NDBC stations alive", "critical", not dead,
+          f"{alive}/{len(res)} responding"
+          + (f"; dead: {', '.join(dead)}" if dead else ""))
+
+
+def check_osmc():
+    since = (NOW - timedelta(hours=18)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    url = (f"{OSMC}?PLATFORM_CODE,time&time%3E={since}"
+           f"&latitude%3E=-20&latitude%3C=25&longitude%3E=40&longitude%3C=110"
+           f"&parameter=%22SST%22")
+    try:
+        body = get(url, 180).decode("utf-8", "replace")
+        n = max(0, len(body.strip().splitlines()) - 2)
+        check("OSMC backfill source", "critical", n > 0,
+              f"{n:,} Indian Ocean observations in the last 18h")
+    except Exception as e:
+        check("OSMC backfill source", "critical", False, f"unreachable: {type(e).__name__}")
+
+
+def check_hydrophones():
+    def one(node):
+        try:
+            ts = int(get(f"{ORCA_BUCKET}/{node}/latest.txt", 25).decode().strip())
+            return node, (NOW.timestamp() - ts) / 3600.0
+        except Exception:
+            return node, None
+
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        res = list(ex.map(one, ORCA_NODES))
+    live = [n for n, age in res if age is not None and age <= 6]
+    check("hydrophones live", "warn", len(live) >= 3,
+          f"{len(live)}/{len(res)} streaming now"
+          + (f" ({', '.join(live)})" if live else ""))
+
+
+# --- the record ------------------------------------------------------------
+
+def check_archive():
+    db_path = os.path.join(ROOT, "data", "ocean.sqlite")
+    if not os.path.exists(db_path):
+        check("archive present", "warn", False, "ocean.sqlite absent; run build/csv_io.py load")
+        return
+    db = sqlite3.connect(db_path)
+    n = db.execute("SELECT COUNT(*) FROM daily_region").fetchone()[0]
+    ice = db.execute("SELECT COUNT(*), MAX(day) FROM sea_ice").fetchone()
+    check("archive rows", "warn", n > 0, f"{n:,} daily region rows")
+    stale_days = (NOW.date() - datetime.strptime(ice[1], "%Y-%m-%d").date()).days if ice[1] else 999
+    check("sea ice record current", "warn", stale_days <= 5,
+          f"{ice[0]:,} rows, latest {ice[1]} ({stale_days}d old)")
+    done = db.execute("SELECT COUNT(*) FROM build_log WHERE status='ok'").fetchone()[0]
+    failed = db.execute("SELECT COUNT(*) FROM build_log WHERE status!='ok'").fetchone()[0]
+    check("backfill progress", "warn", failed == 0,
+          f"{done} region-months built, {failed} failed")
+
+
+def check_live_state():
+    """Is SOLARIS's own current-state file fresh?"""
+    p = os.path.join(ROOT, "live", "ocean_current.md")
+    if not os.path.exists(p):
+        check("live ocean state", "critical", False, "live/ocean_current.md missing")
+        return
+    body = open(p).read()
+    age_h = (NOW.timestamp() - os.path.getmtime(p)) / 3600.0
+    check("live ocean state fresh", "critical", age_h <= 3,
+          f"written {age_h:.1f}h ago")
+    silent = body.count("no instruments in this water") + body.count("none reporting")
+    check("regions reporting", "warn", silent <= 2,
+          f"{silent} of 13 regions have nothing to report")
+    if "quiet — the instruments are silent" in body or "quiet, the instruments are silent" in body:
+        check("no false silence", "critical", False,
+              "the old 'quiet' wording is back; a region with no data is being "
+              "described as calm water")
+    else:
+        check("no false silence", "critical", True, "no region is being called quiet without data")
+
+
+def main():
+    print(f"SOLARIS system audit  {NOW.isoformat()}\n", flush=True)
+    for fn in (check_site, check_domain, check_live_state, check_stations,
+               check_osmc, check_hydrophones, check_archive):
+        try:
+            fn()
+        except Exception as e:
+            check(fn.__name__, "warn", False, f"audit step crashed: {type(e).__name__}: {e}")
+
+    crit = [r for r in results if not r["ok"] and r["level"] == "critical"]
+    warn = [r for r in results if not r["ok"] and r["level"] == "warn"]
+
+    lines = [f"# System audit", "", f"*{NOW.strftime('%Y-%m-%d %H:%M UTC')}*", ""]
+    if not crit and not warn:
+        lines.append("Everything checked is working. "
+                     "Nothing here is a claim about the ocean, only about whether I can hear it.")
+    else:
+        if crit:
+            lines += ["## Broken", ""] + [f"- **{r['name']}**: {r['detail']}" for r in crit] + [""]
+        if warn:
+            lines += ["## Worth knowing", ""] + [f"- **{r['name']}**: {r['detail']}" for r in warn] + [""]
+    lines += ["## Everything checked", "", "| check | state | detail |", "|---|---|---|"]
+    for r in results:
+        lines.append(f"| {r['name']} | {'ok' if r['ok'] else r['level']} | {r['detail']} |")
+    lines.append("")
+    os.makedirs(os.path.join(ROOT, "live"), exist_ok=True)
+    open(os.path.join(ROOT, "live", "AUDIT.md"), "w").write("\n".join(lines))
+
+    print(f"\n{len(crit)} critical, {len(warn)} warnings", flush=True)
+    sys.exit(1 if crit else 0)
+
+
+if __name__ == "__main__":
+    main()

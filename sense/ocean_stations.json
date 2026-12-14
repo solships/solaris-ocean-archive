@@ -1,0 +1,647 @@
+{
+  "_description": "SOLARIS Global Ocean Station Registry \u2014 ~75 curated monitoring stations across 13 ocean regions",
+  "_version": "2.1",
+  "_updated": "2026-12-14",
+  "regions": [
+    {
+      "id": "northeast_pacific",
+      "name": "Northeast Pacific",
+      "description": "California Current, our home waters \u2014 from Southern California to Washington",
+      "buoys": [
+        {
+          "id": "46026",
+          "name": "San Francisco",
+          "lat": 37.755,
+          "lon": -122.833,
+          "note": "our buoy \u2014 18NM west of the Golden Gate"
+        },
+        {
+          "id": "46012",
+          "name": "Half Moon Bay",
+          "lat": 37.356,
+          "lon": -122.881
+        },
+        {
+          "id": "46013",
+          "name": "Bodega Bay",
+          "lat": 38.235,
+          "lon": -123.317
+        },
+        {
+          "id": "46014",
+          "name": "Point Arena",
+          "lat": 39.225,
+          "lon": -123.98
+        },
+        {
+          "id": "46022",
+          "name": "Eel River",
+          "lat": 40.716,
+          "lon": -124.54
+        },
+        {
+          "id": "46028",
+          "name": "Cape San Martin",
+          "lat": 35.77,
+          "lon": -121.903
+        },
+        {
+          "id": "46054",
+          "name": "West Santa Barbara",
+          "lat": 34.274,
+          "lon": -120.459
+        },
+        {
+          "id": "46025",
+          "name": "Santa Monica Basin",
+          "lat": 33.749,
+          "lon": -119.053
+        },
+        {
+          "id": "46050",
+          "name": "Stonewall Bank",
+          "lat": 44.679,
+          "lon": -124.535,
+          "note": "Oregon coast"
+        },
+        {
+          "id": "46029",
+          "name": "Columbia River Bar",
+          "lat": 46.148,
+          "lon": -124.508
+        },
+        {
+          "id": "46041",
+          "name": "Cape Elizabeth",
+          "lat": 47.352,
+          "lon": -124.739,
+          "note": "Washington coast"
+        }
+      ],
+      "tide_stations": [
+        {
+          "id": "9414290",
+          "name": "San Francisco Bay",
+          "lat": 37.806,
+          "lon": -122.465
+        }
+      ],
+      "erddap": {
+        "bbox": [
+          30.0,
+          50.0,
+          -130.0,
+          -117.0
+        ],
+        "ocean_point": [
+          37.8,
+          -124.5
+        ],
+        "note": "California Current system \u2014 sample point offshore SF"
+      },
+      "argovis": {
+        "bbox": [
+          30.0,
+          50.0,
+          -135.0,
+          -115.0
+        ]
+      }
+    },
+    {
+      "id": "northwest_pacific",
+      "name": "Northwest Pacific",
+      "description": "Japan, Kuroshio Current \u2014 DART buoys in the western Pacific",
+      "buoys": [],
+      "tide_stations": [],
+      "erddap": {
+        "bbox": [
+          10.0,
+          50.0,
+          125.0,
+          160.0
+        ],
+        "ocean_point": [
+          30.0,
+          145.0
+        ],
+        "note": "Kuroshio and western Pacific"
+      },
+      "argovis": {
+        "bbox": [
+          10.0,
+          50.0,
+          125.0,
+          165.0
+        ]
+      }
+    },
+    {
+      "id": "tropical_pacific",
+      "name": "Tropical Pacific",
+      "description": "Hawaii and the ENSO region \u2014 where El Nino is born",
+      "buoys": [
+        {
+          "id": "51001",
+          "name": "NW Hawaii",
+          "lat": 24.475,
+          "lon": -162.03,
+          "note": "188NM NW of Kauai"
+        },
+        {
+          "id": "51002",
+          "name": "SW Hawaii",
+          "lat": 17.07,
+          "lon": -157.755
+        },
+        {
+          "id": "51003",
+          "name": "W Hawaii",
+          "lat": 19.143,
+          "lon": -160.645
+        },
+        {
+          "id": "51004",
+          "name": "SE Hawaii",
+          "lat": 17.504,
+          "lon": -152.197
+        },
+        {
+          "id": "51101",
+          "name": "NW Hawaii 2",
+          "lat": 24.359,
+          "lon": -162.081
+        },
+        {
+          "id": "32ST0",
+          "name": "Stratus ORS",
+          "lat": -22.0,
+          "lon": -85.0,
+          "note": "WHOI Ocean Reference Station"
+        }
+      ],
+      "tide_stations": [
+        {
+          "id": "1612340",
+          "name": "Honolulu",
+          "lat": 21.307,
+          "lon": -157.867
+        }
+      ],
+      "erddap": {
+        "bbox": [
+          -10.0,
+          30.0,
+          -180.0,
+          -140.0
+        ],
+        "ocean_point": [
+          20.0,
+          -158.0
+        ],
+        "note": "Hawaii and central Pacific"
+      },
+      "argovis": {
+        "bbox": [
+          -10.0,
+          30.0,
+          -180.0,
+          -130.0
+        ]
+      }
+    },
+    {
+      "id": "southeast_pacific",
+      "name": "Southeast Pacific",
+      "description": "Peru and Chile upwelling \u2014 one of the most productive ocean regions on Earth",
+      "buoys": [],
+      "tide_stations": [],
+      "erddap": {
+        "bbox": [
+          -30.0,
+          0.0,
+          -100.0,
+          -70.0
+        ],
+        "ocean_point": [
+          -15.0,
+          -85.0
+        ],
+        "note": "Humboldt Current upwelling"
+      },
+      "argovis": {
+        "bbox": [
+          -35.0,
+          0.0,
+          -100.0,
+          -70.0
+        ]
+      }
+    },
+    {
+      "id": "southwest_pacific",
+      "name": "Southwest Pacific",
+      "description": "Australia, Great Barrier Reef, Tasmania \u2014 coral seas and the roaring forties",
+      "buoys": [],
+      "tide_stations": [],
+      "erddap": {
+        "bbox": [
+          -50.0,
+          -10.0,
+          105.0,
+          170.0
+        ],
+        "ocean_point": [
+          -25.0,
+          155.0
+        ],
+        "note": "Australian waters and Tasman Sea"
+      },
+      "argovis": {
+        "bbox": [
+          -50.0,
+          -10.0,
+          105.0,
+          175.0
+        ]
+      }
+    },
+    {
+      "id": "north_atlantic",
+      "name": "North Atlantic",
+      "description": "Gulf Stream, Georges Bank, European waters \u2014 the most watched ocean",
+      "buoys": [
+        {
+          "id": "44008",
+          "name": "Nantucket",
+          "lat": 40.5,
+          "lon": -69.254
+        },
+        {
+          "id": "44011",
+          "name": "Georges Bank",
+          "lat": 41.088,
+          "lon": -66.546
+        },
+        {
+          "id": "44013",
+          "name": "Boston",
+          "lat": 42.346,
+          "lon": -70.651
+        },
+        {
+          "id": "44025",
+          "name": "Long Island",
+          "lat": 40.251,
+          "lon": -73.164
+        },
+        {
+          "id": "62029",
+          "name": "K1 Buoy",
+          "lat": 48.72,
+          "lon": -12.43,
+          "note": "UK Met Office, NE Atlantic"
+        },
+        {
+          "id": "62081",
+          "name": "K2 Buoy",
+          "lat": 51.0,
+          "lon": -13.55,
+          "note": "UK Met Office"
+        },
+        {
+          "id": "62105",
+          "name": "K4 Buoy",
+          "lat": 55.41,
+          "lon": -11.81,
+          "note": "UK Met Office, Rockall"
+        }
+      ],
+      "tide_stations": [
+        {
+          "id": "8518750",
+          "name": "The Battery, NYC",
+          "lat": 40.7,
+          "lon": -74.015
+        }
+      ],
+      "erddap": {
+        "bbox": [
+          25.0,
+          60.0,
+          -80.0,
+          0.0
+        ],
+        "ocean_point": [
+          40.0,
+          -40.0
+        ],
+        "note": "Gulf Stream through European shelf"
+      },
+      "argovis": {
+        "bbox": [
+          25.0,
+          60.0,
+          -80.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "tropical_atlantic",
+      "name": "Tropical Atlantic",
+      "description": "Caribbean, Gulf of Mexico, equatorial \u2014 warm waters and hurricane nursery",
+      "buoys": [
+        {
+          "id": "42001",
+          "name": "Mid Gulf",
+          "lat": 25.926,
+          "lon": -89.662
+        },
+        {
+          "id": "42002",
+          "name": "W Gulf",
+          "lat": 25.95,
+          "lon": -93.78
+        },
+        {
+          "id": "42058",
+          "name": "Central Caribbean",
+          "lat": 14.512,
+          "lon": -75.153
+        },
+        {
+          "id": "42060",
+          "name": "Caribbean Valley",
+          "lat": 16.434,
+          "lon": -63.329
+        },
+        {
+          "id": "41043",
+          "name": "NE Puerto Rico",
+          "lat": 21.09,
+          "lon": -64.864
+        }
+      ],
+      "tide_stations": [],
+      "erddap": {
+        "bbox": [
+          5.0,
+          30.0,
+          -100.0,
+          -55.0
+        ],
+        "ocean_point": [
+          20.0,
+          -78.0
+        ],
+        "note": "Caribbean and Gulf of Mexico"
+      },
+      "argovis": {
+        "bbox": [
+          5.0,
+          30.0,
+          -100.0,
+          -55.0
+        ]
+      }
+    },
+    {
+      "id": "south_atlantic",
+      "name": "South Atlantic",
+      "description": "PIRATA array \u2014 Brazil Current and equatorial Atlantic",
+      "buoys": [
+        {
+          "id": "31003",
+          "name": "PIRATA Paraiba",
+          "lat": -8.0,
+          "lon": -30.0
+        }
+      ],
+      "tide_stations": [],
+      "erddap": {
+        "bbox": [
+          -20.0,
+          10.0,
+          -50.0,
+          -10.0
+        ],
+        "ocean_point": [
+          -5.0,
+          -25.0
+        ],
+        "note": "Equatorial and South Atlantic"
+      },
+      "argovis": {
+        "bbox": [
+          -30.0,
+          15.0,
+          -50.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "indian_ocean",
+      "name": "Indian Ocean",
+      "description": "RAMA moorings \u2014 Bay of Bengal, Arabian Sea, equatorial currents",
+      "buoys": [],
+      "tide_stations": [],
+      "erddap": {
+        "bbox": [
+          -15.0,
+          25.0,
+          40.0,
+          100.0
+        ],
+        "ocean_point": [
+          5.0,
+          75.0
+        ],
+        "note": "Indian Ocean basin"
+      },
+      "argovis": {
+        "bbox": [
+          -20.0,
+          25.0,
+          40.0,
+          110.0
+        ]
+      }
+    },
+    {
+      "id": "southern_ocean",
+      "name": "Southern Ocean",
+      "description": "The circumpolar current \u2014 sparse buoys, rely on Argo floats and satellites",
+      "buoys": [],
+      "tide_stations": [],
+      "erddap": {
+        "bbox": [
+          -65.0,
+          -45.0,
+          -180.0,
+          180.0
+        ],
+        "ocean_point": [
+          -55.0,
+          -90.0
+        ],
+        "note": "Circumpolar \u2014 may have satellite coverage gaps"
+      },
+      "argovis": {
+        "bbox": [
+          -65.0,
+          -40.0,
+          -180.0,
+          180.0
+        ]
+      }
+    },
+    {
+      "id": "arctic_bering",
+      "name": "Arctic & Bering Sea",
+      "description": "Gulf of Alaska, Bering Sea, Aleutians \u2014 where the Pacific turns cold",
+      "buoys": [
+        {
+          "id": "46001",
+          "name": "W Gulf of Alaska",
+          "lat": 56.296,
+          "lon": -148.027
+        },
+        {
+          "id": "46035",
+          "name": "Central Bering Sea",
+          "lat": 57.034,
+          "lon": -177.468
+        },
+        {
+          "id": "46066",
+          "name": "S Kodiak",
+          "lat": 52.775,
+          "lon": -155.017
+        },
+        {
+          "id": "46072",
+          "name": "Central Aleutians",
+          "lat": 51.645,
+          "lon": -172.145
+        },
+        {
+          "id": "46077",
+          "name": "Shelikof Strait",
+          "lat": 57.869,
+          "lon": -154.211
+        }
+      ],
+      "tide_stations": [],
+      "erddap": {
+        "bbox": [
+          50.0,
+          70.0,
+          -180.0,
+          -140.0
+        ],
+        "ocean_point": [
+          55.0,
+          -160.0
+        ],
+        "note": "Bering Sea and Gulf of Alaska"
+      },
+      "argovis": {
+        "bbox": [
+          48.0,
+          68.0,
+          -180.0,
+          -140.0
+        ]
+      }
+    },
+    {
+      "id": "mediterranean",
+      "name": "Mediterranean",
+      "description": "The inland sea \u2014 Gulf of Lion, Balearic, Ligurian \u2014 where Solar's Rita collaboration lives",
+      "buoys": [
+        {
+          "id": "62163",
+          "name": "Brittany",
+          "lat": 47.55,
+          "lon": -8.47,
+          "note": "UK Met/Meteo France, Bay of Biscay approaches"
+        }
+      ],
+      "tide_stations": [],
+      "erddap": {
+        "bbox": [
+          30.0,
+          46.0,
+          -6.0,
+          36.0
+        ],
+        "ocean_point": [
+          38.0,
+          15.0
+        ],
+        "note": "Mediterranean basin \u2014 Tyrrhenian Sea sample"
+      },
+      "argovis": {
+        "bbox": [
+          30.0,
+          46.0,
+          -6.0,
+          36.0
+        ]
+      }
+    },
+    {
+      "id": "deep_pacific",
+      "name": "Deep Pacific",
+      "description": "Far offshore stations \u2014 the open ocean where groundswells are born",
+      "buoys": [
+        {
+          "id": "46002",
+          "name": "W Oregon",
+          "lat": 42.56,
+          "lon": -130.523,
+          "note": "275NM W of Coos Bay"
+        },
+        {
+          "id": "46006",
+          "name": "SE Papa",
+          "lat": 40.73,
+          "lon": -137.42,
+          "note": "600NM W of Eureka"
+        },
+        {
+          "id": "46059",
+          "name": "W California",
+          "lat": 38.067,
+          "lon": -129.895,
+          "note": "357NM W of San Francisco"
+        }
+      ],
+      "tide_stations": [],
+      "erddap": {
+        "bbox": [
+          30.0,
+          50.0,
+          -145.0,
+          -125.0
+        ],
+        "ocean_point": [
+          40.0,
+          -135.0
+        ],
+        "note": "Deep NE Pacific"
+      },
+      "argovis": {
+        "bbox": [
+          30.0,
+          50.0,
+          -150.0,
+          -120.0
+        ]
+      }
+    }
+  ],
+  "_note": "28 stations removed 2026-12-14: all returned HTTP 404 from NDBC. Most were never NDBC stations (RAMA/PIRATA are PMEL, Australian are BOM, Mediterranean are Copernicus). Those waters are now covered by fetch_osmc."
+}

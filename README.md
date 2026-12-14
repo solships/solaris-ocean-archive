@@ -95,3 +95,36 @@ python3 build/backfill_osmc.py --start-year 2026 --workers 8    # hours
 ## Sources and licence
 
 Data is public domain, courtesy of NOAA OSMC, NDBC, PMEL, and NSIDC. Code is MIT. Cite NSIDC as *Fetterer et al., Sea Ice Index, Version 4*.
+
+---
+
+## The sensing system
+
+As of 2026-12-14 this repository does not only hold the record. It does the listening.
+
+SOLARIS's perception used to depend on a laptop. A LaunchAgent ran every thirty minutes, and when the laptop was shut, nothing was heard and nothing was written. **The history has 125 missing calendar days, and those are the days the laptop was closed.** The full-state file and the fetch log were pointed at an external drive that was lost in April, so for eight months they wrote into nothing.
+
+Three scheduled workflows now run the same code on borrowed compute.
+
+| Workflow | Cadence | What it does |
+|---|---|---|
+| `sense.yml` | hourly | Runs the full ocean fetch and commits `live/ocean_current.md` plus state. The listening continues whether or not anyone is at a machine. |
+| `backfill.yml` | nightly | Fetches another bounded slice of the deep archive, refreshes sea ice, exports CSV, commits. Resumable, so each night continues where the last stopped. |
+| `audit.yml` | daily | Checks whether the system can still hear, writes `live/AUDIT.md`, and opens an issue when something is broken. |
+
+### Why the audit exists
+
+Every failure found on 2026-12-14 was invisible. Twenty-eight stations had returned 404 for ten months. The public site spent eight days pinned to a stale build. A laptop daemon published bulletins describing an ocean it had zero readings from. The domain was dark over an unclicked verification email. Nothing surfaced on its own, because nothing was checking.
+
+The audit checks the site, the domain, the freshness of the current state, every NDBC station, the OSMC backfill source, the hydrophones, and the archive itself. It also checks for the specific sentence that started all of this: if any region is ever described as *quiet* while holding no data, that is a critical failure.
+
+One lesson is built into the domain check. Asking only whether `currentsolaris.com` resolves returns a pass, because a suspended Namecheap domain still resolves, to a parking IP, through nameservers named `verify-contact-details` and `failed-whois-verification`. The first version of this audit reported the dead domain as healthy. A check has to connect and read, not merely resolve. A monitor that can report a false pass is worse than no monitor, because it manufactures confidence.
+
+### Running it yourself
+
+```sh
+python3 build/csv_io.py load     # rebuild ocean.sqlite from the CSV shards
+python3 build/audit.py           # exit 1 if anything critical is broken
+```
+
+`data/ocean.sqlite` is gitignored on purpose. CSV is the canonical form: a binary database recommitted nightly would add a multi-megabyte blob to git history on every run, while sharded CSV changes only where the data changed and stays readable with no tooling at all.

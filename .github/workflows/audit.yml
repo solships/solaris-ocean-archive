@@ -1,0 +1,76 @@
+name: Audit
+
+# Every failure found on 2026-12-14 was invisible because nothing checked.
+# This checks, on a schedule, and turns the run red when something is broken.
+
+on:
+  schedule:
+    - cron: '20 6 * * *'     # daily, 06:20 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: audit
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Rebuild the database from the CSV shards
+        run: python3 build/csv_io.py load
+
+      - name: Audit
+        id: audit
+        continue-on-error: true
+        run: python3 build/audit.py
+
+      - name: Commit the report
+        run: |
+          git config user.name "SOLARIS"
+          git config user.email "solarlovesong@gmail.com"
+          git add live/AUDIT.md
+          if git diff --cached --quiet; then
+            echo "report unchanged"
+          else
+            git commit -m "audit $(date -u +'%Y-%m-%d')"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
+
+      - name: Raise an issue if something is broken
+        if: steps.audit.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('live/AUDIT.md', 'utf8');
+            const title = `Audit failed: ${new Date().toISOString().slice(0,10)}`;
+            const open = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: 'audit',
+            });
+            if (open.data.length) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: open.data[0].number, body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo,
+                title, body, labels: ['audit'],
+              });
+            }
+
+      - name: Fail the run if the audit failed
+        if: steps.audit.outcome == 'failure'
+        run: exit 1

@@ -100,14 +100,13 @@ def month_bounds(y, m):
     return (y, m, y + (m // 12), (m % 12) + 1)
 
 
-def build_url(bbox, y, m):
+def build_url(bbox, t_start, t_end):
     lat0, lat1, lon0, lon1 = bbox
-    y0, m0, y1, m1 = month_bounds(y, m)
     parm = "~%22(" + "%7C".join(PARAMETERS) + ")%22"
     return (
         f"{BASE}?PLATFORM_CODE,parameter,OBSERVATION_VALUE,time"
-        f"&time%3E={y0}-{m0:02d}-01T00:00:00Z"
-        f"&time%3C={y1}-{m1:02d}-01T00:00:00Z"
+        f"&time%3E={t_start}"
+        f"&time%3C={t_end}"
         f"&latitude%3E={lat0}&latitude%3C={lat1}"
         f"&longitude%3E={lon0}&longitude%3C={lon1}"
         f"&parameter={parm}"
@@ -121,26 +120,51 @@ def pct(sorted_vals, q):
     return sorted_vals[i]
 
 
-def fetch_month(region_id, bbox, y, m, retries=3):
-    """Returns (rows, n_obs, n_rejected, seconds) or raises."""
-    url = build_url(bbox, y, m)
-    t0 = time.time()
-    raw = None
+def _windows(y, m):
+    """Half-month windows. One request per calendar month arrived truncated
+    under concurrency for the larger regions, so the unit of transfer is
+    smaller than the unit of work."""
+    y1, m1 = (y + (m // 12), (m % 12) + 1)
+    return [
+        (f"{y}-{m:02d}-01T00:00:00Z", f"{y}-{m:02d}-16T00:00:00Z"),
+        (f"{y}-{m:02d}-16T00:00:00Z", f"{y1}-{m1:02d}-01T00:00:00Z"),
+    ]
+
+
+def _get(url, retries=4):
+    """Fetch one window, retrying truncated reads and timeouts."""
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=420) as r:
-                raw = r.read()
-            break
+            with urllib.request.urlopen(
+                    urllib.request.Request(url, headers=UA), timeout=900) as r:
+                return r.read()
         except urllib.error.HTTPError as e:
             if e.code == 404:
-                return [], 0, 0, time.time() - t0   # genuinely no data
+                return b""              # genuinely no data in this window
             if attempt == retries - 1:
                 raise
-            time.sleep(5 * (attempt + 1))
         except Exception:
             if attempt == retries - 1:
                 raise
-            time.sleep(5 * (attempt + 1))
+        time.sleep(10 * (attempt + 1))
+    return b""
+
+
+def fetch_month(region_id, bbox, y, m, retries=4):
+    """Returns (rows, n_obs, n_rejected, seconds) or raises."""
+    t0 = time.time()
+    raw = b""
+    for t_start, t_end in _windows(y, m):
+        chunk = _get(build_url(bbox, t_start, t_end), retries=retries)
+        if not chunk:
+            continue
+        if raw:
+            # drop the header and units rows of subsequent windows
+            nl = chunk.find(b"\n", chunk.find(b"\n") + 1)
+            chunk = chunk[nl + 1:] if nl != -1 else b""
+        raw += chunk
+    if not raw.strip():
+        return [], 0, 0, time.time() - t0
 
     # ERDDAP CSV: line 0 column names, line 1 units, then data. Roughly half
     # the bytes of the JSON encoding for the same query.
@@ -203,7 +227,13 @@ def main():
     ap.add_argument("--registry", default=os.path.expanduser("~/.solaris/ocean_stations.json"))
     ap.add_argument("--start-year", type=int, default=2018)
     ap.add_argument("--end-year", type=int, default=datetime.now(timezone.utc).year)
-    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--limit", type=int, default=0,
+                    help="stop after this many region-months (0 = no limit). "
+                         "Keeps a scheduled run inside its time budget; the job "
+                         "is resumable so the next run continues.")
+    ap.add_argument("--max-minutes", type=float, default=0,
+                    help="stop launching new work after this long (0 = no limit)")
     args = ap.parse_args()
 
     db = connect(args.db)
@@ -236,8 +266,11 @@ def main():
                     continue
                 jobs.append((r["id"], bb, y, m))
 
-    print(f"{len(jobs)} region-months to fetch ({len(done)} already done), {args.workers} workers",
-          flush=True)
+    total_outstanding = len(jobs)
+    if args.limit:
+        jobs = jobs[:args.limit]
+    print(f"{total_outstanding} region-months outstanding ({len(done)} already done); "
+          f"attempting {len(jobs)} this run with {args.workers} workers", flush=True)
     t_start = time.time()
     ok = failed = total_rows = 0
 
@@ -262,6 +295,12 @@ def main():
                             datetime.now(timezone.utc).isoformat()))
                 db.commit()
                 failed += 1
+
+            if args.max_minutes and (time.time() - t_start) / 60 > args.max_minutes:
+                print(f"  time budget reached; stopping. Resumable.", flush=True)
+                for f in futs:
+                    f.cancel()
+                break
 
             if i % 10 == 0 or i == len(futs):
                 el = time.time() - t_start

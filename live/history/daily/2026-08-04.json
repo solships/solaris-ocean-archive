@@ -1,0 +1,68 @@
+{
+  "date": "2026-08-04",
+  "readings_count": 1,
+  "first_reading": "2026-08-04T10:02:15.783323-07:00",
+  "last_reading": "2026-08-04T10:02:15.783323-07:00",
+  "regions": {
+    "arctic_bering": {
+      "name": "Arctic & Bering Sea"
+    },
+    "deep_pacific": {
+      "name": "Deep Pacific"
+    },
+    "indian_ocean": {
+      "name": "Indian Ocean"
+    },
+    "mediterranean": {
+      "name": "Mediterranean"
+    },
+    "north_atlantic": {
+      "name": "North Atlantic"
+    },
+    "northeast_pacific": {
+      "name": "Northeast Pacific",
+      "wave_height_avg": {
+        "avg": 1.4,
+        "max": 1.4,
+        "min": 1.4
+      },
+      "water_temp_avg": {
+        "avg": 16.84,
+        "max": 16.84,
+        "min": 16.84
+      },
+      "wind_speed_avg": {
+        "avg": 4.45,
+        "max": 4.45,
+        "min": 4.45
+      },
+      "pressure_avg": {
+        "avg": 1012.3,
+        "max": 1012.3,
+        "min": 1012.3
+      },
+      "wave_height_peak": 1.6
+    },
+    "northwest_pacific": {
+      "name": "Northwest Pacific"
+    },
+    "south_atlantic": {
+      "name": "South Atlantic"
+    },
+    "southeast_pacific": {
+      "name": "Southeast Pacific"
+    },
+    "southern_ocean": {
+      "name": "Southern Ocean"
+    },
+    "southwest_pacific": {
+      "name": "Southwest Pacific"
+    },
+    "tropical_atlantic": {
+      "name": "Tropical Atlantic"
+    },
+    "tropical_pacific": {
+      "name": "Tropical Pacific"
+    }
+  }
+}

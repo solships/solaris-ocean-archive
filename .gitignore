@@ -1,5 +1,8 @@
+data/ocean.sqlite
 data/*.sqlite-wal
 data/*.sqlite-shm
 build/*.log
+live/vault/
 __pycache__/
+*.pyc
 .DS_Store

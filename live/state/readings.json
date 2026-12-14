@@ -1,0 +1,27 @@
+{
+  "current_date": "2026-12-14",
+  "readings": [
+    {
+      "timestamp": "2026-12-14T20:26:24.377005+08:00",
+      "regions": {
+        "northeast_pacific": {
+          "name": "Northeast Pacific",
+          "buoys_reporting": 11,
+          "buoys_total": 11,
+          "wave_height_avg": 1.65,
+          "wave_height_max": 1.7,
+          "water_temp_avg": 17.04,
+          "wind_speed_avg": 4.27,
+          "pressure_avg": 1024.6,
+          "tide_level": 1.62,
+          "argo_surface_temp": 17.4,
+          "argo_deep_temp": 2.2
+        }
+      }
+    }
+  ],
+  "last_daily": null,
+  "last_weekly": null,
+  "last_monthly": null,
+  "last_yearly": null
+}

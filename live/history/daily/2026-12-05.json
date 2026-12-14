@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-05",
+  "readings_count": 1,
+  "first_reading": "2026-12-05T19:29:00.422661-08:00",
+  "last_reading": "2026-12-05T19:29:00.422661-08:00",
+  "regions": {
+    "arctic_bering": {
+      "name": "Arctic & Bering Sea",
+      "wave_height_avg": {
+        "avg": 3.42,
+        "max": 3.42,
+        "min": 3.42
+      },
+      "water_temp_avg": {
+        "avg": 4.4,
+        "max": 4.4,
+        "min": 4.4
+      },
+      "wind_speed_avg": {
+        "avg": 10.8,
+        "max": 10.8,
+        "min": 10.8
+      },
+      "pressure_avg": {
+        "avg": 989.1,
+        "max": 989.1,
+        "min": 989.1
+      },
+      "sst": {
+        "avg": 6.03,
+        "max": 6.03,
+        "min": 6.03
+      },
+      "wave_height_peak": 5.5
+    },
+    "deep_pacific": {
+      "name": "Deep Pacific",
+      "wind_speed_avg": {
+        "avg": 10.33,
+        "max": 10.33,
+        "min": 10.33
+      },
+      "pressure_avg": {
+        "avg": 1010.8,
+        "max": 1010.8,
+        "min": 1010.8
+      },
+      "sst": {
+        "avg": 14.67,
+        "max": 14.67,
+        "min": 14.67
+      }
+    },
+    "indian_ocean": {
+      "name": "Indian Ocean",
+      "sst": {
+        "avg": 29.3,
+        "max": 29.3,
+        "min": 29.3
+      }
+    },
+    "mediterranean": {
+      "name": "Mediterranean",
+      "water_temp_avg": {
+        "avg": 14.7,
+        "max": 14.7,
+        "min": 14.7
+      },
+      "wind_speed_avg": {
+        "avg": 5.7,
+        "max": 5.7,
+        "min": 5.7
+      },
+      "pressure_avg": {
+        "avg": 1034.3,
+        "max": 1034.3,
+        "min": 1034.3
+      }
+    },
+    "north_atlantic": {
+      "name": "North Atlantic",
+      "water_temp_avg": {
+        "avg": 11.8,
+        "max": 11.8,
+        "min": 11.8
+      },
+      "wind_speed_avg": {
+        "avg": 7.77,
+        "max": 7.77,
+        "min": 7.77
+      },
+      "pressure_avg": {
+        "avg": 1023.7,
+        "max": 1023.7,
+        "min": 1023.7
+      },
+      "sst": {
+        "avg": 19.32,
+        "max": 19.32,
+        "min": 19.32
+      },
+      "tide_level": {
+        "avg": 0.95,
+        "max": 0.95,
+        "min": 0.95
+      }
+    },
+    "northeast_pacific": {
+      "name": "Northeast Pacific",
+      "wave_height_avg": {
+        "avg": 2.9,
+        "max": 2.9,
+        "min": 2.9
+      },
+      "water_temp_avg": {
+        "avg": 17.4,
+        "max": 17.4,
+        "min": 17.4
+      },
+      "wind_speed_avg": {
+        "avg": 6.27,
+        "max": 6.27,
+        "min": 6.27
+      },
+      "pressure_avg": {
+        "avg": 1022.5,
+        "max": 1022.5,
+        "min": 1022.5
+      },
+      "sst": {
+        "avg": 15.84,
+        "max": 15.84,
+        "min": 15.84
+      },
+      "tide_level": {
+        "avg": 0.21,
+        "max": 0.21,
+        "min": 0.21
+      },
+      "wave_height_peak": 3.6
+    },
+    "northwest_pacific": {
+      "name": "Northwest Pacific",
+      "sst": {
+        "avg": 22.77,
+        "max": 22.77,
+        "min": 22.77
+      }
+    },
+    "south_atlantic": {
+      "name": "South Atlantic",
+      "wind_speed_avg": {
+        "avg": 6.3,
+        "max": 6.3,
+        "min": 6.3
+      },
+      "sst": {
+        "avg": 27.12,
+        "max": 27.12,
+        "min": 27.12
+      }
+    },
+    "southeast_pacific": {
+      "name": "Southeast Pacific",
+      "sst": {
+        "avg": 23.85,
+        "max": 23.85,
+        "min": 23.85
+      }
+    },
+    "southern_ocean": {
+      "name": "Southern Ocean",
+      "sst": {
+        "avg": 7.42,
+        "max": 7.42,
+        "min": 7.42
+      }
+    },
+    "southwest_pacific": {
+      "name": "Southwest Pacific",
+      "sst": {
+        "avg": 25.17,
+        "max": 25.17,
+        "min": 25.17
+      }
+    },
+    "tropical_atlantic": {
+      "name": "Tropical Atlantic",
+      "wave_height_avg": {
+        "avg": 1.6,
+        "max": 1.6,
+        "min": 1.6
+      },
+      "water_temp_avg": {
+        "avg": 27.35,
+        "max": 27.35,
+        "min": 27.35
+      },
+      "wind_speed_avg": {
+        "avg": 7.8,
+        "max": 7.8,
+        "min": 7.8
+      },
+      "pressure_avg": {
+        "avg": 1013.9,
+        "max": 1013.9,
+        "min": 1013.9
+      },
+      "sst": {
+        "avg": 29.19,
+        "max": 29.19,
+        "min": 29.19
+      },
+      "wave_height_peak": 1.8
+    },
+    "tropical_pacific": {
+      "name": "Tropical Pacific",
+      "wave_height_avg": {
+        "avg": 3.55,
+        "max": 3.55,
+        "min": 3.55
+      },
+      "water_temp_avg": {
+        "avg": 24.2,
+        "max": 24.2,
+        "min": 24.2
+      },
+      "wind_speed_avg": {
+        "avg": 8.33,
+        "max": 8.33,
+        "min": 8.33
+      },
+      "pressure_avg": {
+        "avg": 1018.0,
+        "max": 1018.0,
+        "min": 1018.0
+      },
+      "sst": {
+        "avg": 25.57,
+        "max": 25.57,
+        "min": 25.57
+      },
+      "tide_level": {
+        "avg": 0.21,
+        "max": 0.21,
+        "min": 0.21
+      },
+      "wave_height_peak": 3.9
+    }
+  }
+}

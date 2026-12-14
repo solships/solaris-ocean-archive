@@ -1,0 +1,433 @@
+{
+  "date": "2026-11-27",
+  "readings_count": 4,
+  "first_reading": "2026-11-27T10:01:45.225928-08:00",
+  "last_reading": "2026-11-27T23:11:28.593639-10:00",
+  "regions": {
+    "arctic_bering": {
+      "name": "Arctic & Bering Sea",
+      "wave_height_avg": {
+        "avg": 3.34,
+        "max": 3.73,
+        "min": 3.06
+      },
+      "water_temp_avg": {
+        "avg": 6.37,
+        "max": 6.6,
+        "min": 6.16
+      },
+      "wind_speed_avg": {
+        "avg": 8.3,
+        "max": 9.8,
+        "min": 7.2
+      },
+      "pressure_avg": {
+        "avg": 1006.35,
+        "max": 1009.5,
+        "min": 1002.5
+      },
+      "sst": {
+        "avg": 6.5,
+        "max": 6.5,
+        "min": 6.5
+      },
+      "chlorophyll": {
+        "avg": 1.54,
+        "max": 1.54,
+        "min": 1.54
+      },
+      "argo_surface_temp": {
+        "avg": 7.1,
+        "max": 7.1,
+        "min": 7.1
+      },
+      "argo_deep_temp": {
+        "avg": 1.9,
+        "max": 1.9,
+        "min": 1.9
+      },
+      "wave_height_peak": 7.4
+    },
+    "deep_pacific": {
+      "name": "Deep Pacific",
+      "wave_height_avg": {
+        "avg": 3.03,
+        "max": 3.2,
+        "min": 2.85
+      },
+      "water_temp_avg": {
+        "avg": 15.5,
+        "max": 15.6,
+        "min": 15.4
+      },
+      "wind_speed_avg": {
+        "avg": 9.83,
+        "max": 10.33,
+        "min": 9.33
+      },
+      "pressure_avg": {
+        "avg": 1009.7,
+        "max": 1010.6,
+        "min": 1009.2
+      },
+      "sst": {
+        "avg": 14.65,
+        "max": 14.65,
+        "min": 14.65
+      },
+      "chlorophyll": {
+        "avg": 0.14,
+        "max": 0.14,
+        "min": 0.14
+      },
+      "argo_surface_temp": {
+        "avg": 18.0,
+        "max": 18.0,
+        "min": 18.0
+      },
+      "argo_deep_temp": {
+        "avg": 2.2,
+        "max": 2.2,
+        "min": 2.2
+      },
+      "wave_height_peak": 3.2
+    },
+    "indian_ocean": {
+      "name": "Indian Ocean",
+      "chlorophyll": {
+        "avg": 0.11,
+        "max": 0.11,
+        "min": 0.11
+      },
+      "argo_surface_temp": {
+        "avg": 28.2,
+        "max": 28.2,
+        "min": 28.2
+      },
+      "argo_deep_temp": {
+        "avg": 8.8,
+        "max": 8.8,
+        "min": 8.8
+      }
+    },
+    "mediterranean": {
+      "name": "Mediterranean",
+      "water_temp_avg": {
+        "avg": 14.88,
+        "max": 14.9,
+        "min": 14.8
+      },
+      "wind_speed_avg": {
+        "avg": 7.72,
+        "max": 11.8,
+        "min": 5.7
+      },
+      "pressure_avg": {
+        "avg": 1012.42,
+        "max": 1016.9,
+        "min": 1010.7
+      },
+      "argo_surface_temp": {
+        "avg": 18.1,
+        "max": 18.1,
+        "min": 18.1
+      },
+      "argo_deep_temp": {
+        "avg": 14.4,
+        "max": 14.4,
+        "min": 14.4
+      }
+    },
+    "north_atlantic": {
+      "name": "North Atlantic",
+      "wave_height_avg": {
+        "avg": 3.03,
+        "max": 3.6,
+        "min": 2.2
+      },
+      "water_temp_avg": {
+        "avg": 12.67,
+        "max": 12.8,
+        "min": 12.45
+      },
+      "wind_speed_avg": {
+        "avg": 10.82,
+        "max": 12.73,
+        "min": 7.58
+      },
+      "pressure_avg": {
+        "avg": 1002.33,
+        "max": 1006.8,
+        "min": 1000.3
+      },
+      "sst": {
+        "avg": 20.36,
+        "max": 20.36,
+        "min": 20.36
+      },
+      "chlorophyll": {
+        "avg": 0.23,
+        "max": 0.23,
+        "min": 0.23
+      },
+      "tide_level": {
+        "avg": 0.81,
+        "max": 1.43,
+        "min": 0.01
+      },
+      "argo_surface_temp": {
+        "avg": 10.6,
+        "max": 10.6,
+        "min": 10.6
+      },
+      "argo_deep_temp": {
+        "avg": 3.5,
+        "max": 3.5,
+        "min": 3.5
+      },
+      "wave_height_peak": 4.3
+    },
+    "northeast_pacific": {
+      "name": "Northeast Pacific",
+      "wave_height_avg": {
+        "avg": 2.67,
+        "max": 3.15,
+        "min": 1.8
+      },
+      "water_temp_avg": {
+        "avg": 17.96,
+        "max": 18.49,
+        "min": 17.51
+      },
+      "wind_speed_avg": {
+        "avg": 3.82,
+        "max": 4.45,
+        "min": 3.45
+      },
+      "pressure_avg": {
+        "avg": 1019.75,
+        "max": 1021.8,
+        "min": 1018.8
+      },
+      "chlorophyll": {
+        "avg": 0.79,
+        "max": 0.79,
+        "min": 0.79
+      },
+      "tide_level": {
+        "avg": 1.0,
+        "max": 1.71,
+        "min": 0.01
+      },
+      "argo_surface_temp": {
+        "avg": 18.0,
+        "max": 18.0,
+        "min": 18.0
+      },
+      "argo_deep_temp": {
+        "avg": 2.2,
+        "max": 2.2,
+        "min": 2.2
+      },
+      "wave_height_peak": 3.7
+    },
+    "northwest_pacific": {
+      "name": "Northwest Pacific",
+      "sst": {
+        "avg": 23.6,
+        "max": 23.6,
+        "min": 23.6
+      },
+      "chlorophyll": {
+        "avg": 0.14,
+        "max": 0.14,
+        "min": 0.14
+      },
+      "argo_surface_temp": {
+        "avg": 28.9,
+        "max": 28.9,
+        "min": 28.9
+      },
+      "argo_deep_temp": {
+        "avg": 2.1,
+        "max": 2.1,
+        "min": 2.1
+      }
+    },
+    "south_atlantic": {
+      "name": "South Atlantic",
+      "wind_speed_avg": {
+        "avg": 6.88,
+        "max": 7.6,
+        "min": 5.6
+      },
+      "sst": {
+        "avg": 27.33,
+        "max": 27.33,
+        "min": 27.33
+      },
+      "chlorophyll": {
+        "avg": 0.06,
+        "max": 0.06,
+        "min": 0.06
+      },
+      "argo_surface_temp": {
+        "avg": 24.2,
+        "max": 24.2,
+        "min": 24.2
+      },
+      "argo_deep_temp": {
+        "avg": 3.6,
+        "max": 3.6,
+        "min": 3.6
+      }
+    },
+    "southeast_pacific": {
+      "name": "Southeast Pacific",
+      "sst": {
+        "avg": 23.02,
+        "max": 23.02,
+        "min": 23.02
+      },
+      "chlorophyll": {
+        "avg": 0.3,
+        "max": 0.3,
+        "min": 0.3
+      },
+      "argo_surface_temp": {
+        "avg": 22.9,
+        "max": 22.9,
+        "min": 22.9
+      },
+      "argo_deep_temp": {
+        "avg": 2.1,
+        "max": 2.1,
+        "min": 2.1
+      }
+    },
+    "southern_ocean": {
+      "name": "Southern Ocean",
+      "sst": {
+        "avg": 6.77,
+        "max": 6.77,
+        "min": 6.77
+      }
+    },
+    "southwest_pacific": {
+      "name": "Southwest Pacific",
+      "sst": {
+        "avg": 24.74,
+        "max": 24.74,
+        "min": 24.74
+      },
+      "chlorophyll": {
+        "avg": 0.06,
+        "max": 0.06,
+        "min": 0.06
+      },
+      "argo_surface_temp": {
+        "avg": 29.3,
+        "max": 29.3,
+        "min": 29.3
+      },
+      "argo_deep_temp": {
+        "avg": 2.4,
+        "max": 2.4,
+        "min": 2.4
+      }
+    },
+    "tropical_atlantic": {
+      "name": "Tropical Atlantic",
+      "wave_height_avg": {
+        "avg": 0.99,
+        "max": 1.58,
+        "min": 0.4
+      },
+      "water_temp_avg": {
+        "avg": 27.61,
+        "max": 29.3,
+        "min": 26.95
+      },
+      "wind_speed_avg": {
+        "avg": 5.9,
+        "max": 6.8,
+        "min": 5.2
+      },
+      "pressure_avg": {
+        "avg": 1016.28,
+        "max": 1017.6,
+        "min": 1014.8
+      },
+      "sst": {
+        "avg": 29.91,
+        "max": 29.91,
+        "min": 29.91
+      },
+      "chlorophyll": {
+        "avg": 0.06,
+        "max": 0.06,
+        "min": 0.06
+      },
+      "argo_surface_temp": {
+        "avg": 29.1,
+        "max": 29.1,
+        "min": 29.1
+      },
+      "argo_deep_temp": {
+        "avg": 3.8,
+        "max": 3.8,
+        "min": 3.8
+      },
+      "wave_height_peak": 2.2
+    },
+    "tropical_pacific": {
+      "name": "Tropical Pacific",
+      "wave_height_avg": {
+        "avg": 3.68,
+        "max": 4.3,
+        "min": 3.32
+      },
+      "water_temp_avg": {
+        "avg": 24.95,
+        "max": 25.18,
+        "min": 24.85
+      },
+      "wind_speed_avg": {
+        "avg": 7.25,
+        "max": 7.5,
+        "min": 7.0
+      },
+      "pressure_avg": {
+        "avg": 1017.95,
+        "max": 1018.5,
+        "min": 1016.7
+      },
+      "sst": {
+        "avg": 26.62,
+        "max": 26.62,
+        "min": 26.62
+      },
+      "chlorophyll": {
+        "avg": 0.05,
+        "max": 0.05,
+        "min": 0.05
+      },
+      "tide_level": {
+        "avg": 0.26,
+        "max": 0.73,
+        "min": 0.05
+      },
+      "argo_surface_temp": {
+        "avg": 29.9,
+        "max": 29.9,
+        "min": 29.9
+      },
+      "argo_deep_temp": {
+        "avg": 2.3,
+        "max": 2.3,
+        "min": 2.3
+      },
+      "wave_height_peak": 4.8
+    }
+  }
+}
