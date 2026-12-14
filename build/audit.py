@@ -199,9 +199,19 @@ def check_live_state():
         check("live ocean state", "critical", False, "live/ocean_current.md missing")
         return
     body = open(p).read()
-    age_h = (NOW.timestamp() - os.path.getmtime(p)) / 3600.0
+    # File mtime is useless here: in CI it is the checkout time, so the check
+    # would pass forever regardless of how stale the content is. The file
+    # states its own fetch time; use that.
+    import re
+    m = re.search(r"Last fetched:.*?/\s*([\d-]+ [\d:]+) UTC", body)
+    if not m:
+        check("live ocean state fresh", "critical", False,
+              "no fetch timestamp inside ocean_current.md")
+        return
+    stamped = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+    age_h = (NOW - stamped).total_seconds() / 3600.0
     check("live ocean state fresh", "critical", age_h <= 3,
-          f"written {age_h:.1f}h ago")
+          f"self-reported fetch {age_h:.1f}h ago ({m.group(1)} UTC)")
     silent = body.count("no instruments in this water") + body.count("none reporting")
     check("regions reporting", "warn", silent <= 2,
           f"{silent} of 13 regions have nothing to report")

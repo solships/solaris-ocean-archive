@@ -21,12 +21,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "..", "data", "ocean.sqlite")
 DAILY_DIR = os.path.join(HERE, "..", "data", "daily")
 ICE_CSV = os.path.join(HERE, "..", "data", "sea_ice.csv")
+LOG_CSV = os.path.join(HERE, "..", "data", "build_log.csv")
 
 DAILY_COLS = ["day", "region_id", "parameter", "n", "platforms", "avg", "min",
               "max", "p10", "p50", "p90", "n_rejected", "source", "provenance",
               "built_at"]
 ICE_COLS = ["day", "hemisphere", "extent_m_km2", "doy", "clim_1991_2020",
             "anomaly", "source", "provenance", "built_at"]
+# Without this the scheduled backfill has no memory of what it already
+# fetched and starts from zero every night.
+LOG_COLS = ["region_id", "year", "month", "status", "rows", "obs", "rejected",
+            "seconds", "built_at"]
 
 
 def export():
@@ -58,6 +63,12 @@ def export():
             w.writerows(ice)
         print(f"exported {len(ice):,} sea ice rows")
 
+    log = db.execute(f"SELECT {','.join(LOG_COLS)} FROM build_log "
+                     f"WHERE status='ok' ORDER BY region_id, year, month").fetchall()
+    with open(LOG_CSV, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(LOG_COLS); w.writerows(log)
+    print(f"exported {len(log)} completed region-months")
+
 
 def load():
     sys.path.insert(0, HERE)
@@ -81,6 +92,12 @@ def load():
                 f"INSERT OR REPLACE INTO daily_region VALUES ({','.join('?'*len(DAILY_COLS))})",
                 rows)
             n += len(rows)
+    if os.path.exists(LOG_CSV):
+        with open(LOG_CSV, newline="") as f:
+            rows = list(csv.reader(f))[1:]
+        db.executemany(
+            f"INSERT OR REPLACE INTO build_log VALUES ({','.join('?'*len(LOG_COLS))})", rows)
+        n += len(rows)
     if os.path.exists(ICE_CSV):
         with open(ICE_CSV, newline="") as f:
             rows = list(csv.reader(f))[1:]
