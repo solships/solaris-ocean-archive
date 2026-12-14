@@ -105,7 +105,10 @@ def fetch_crw(reefs_path=None):
     Returns list of reef result dicts.
     """
     if reefs_path is None:
-        reefs_path = os.path.expanduser("~/.solaris/reefs.json")
+        reefs_path = os.environ.get("SOLARIS_REEFS") or os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reefs.json")
+        if not os.path.exists(reefs_path):
+            reefs_path = os.path.expanduser("~/.solaris/reefs.json")
     if not os.path.exists(reefs_path):
         log(f"  Reef registry not found at {reefs_path}")
         return []

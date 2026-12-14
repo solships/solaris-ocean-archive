@@ -366,6 +366,7 @@ def main():
         or d.get("sea_ice") is not None
         or d.get("orcasound") is not None
         or d.get("obis_whales") is not None
+        or d.get("osmc") is not None
         for d in region_results.values()
     ) or bool(reefs_data)
     if not any_data:
@@ -379,7 +380,7 @@ def main():
         history_dir = HISTORY_DIR
         if not os.path.isdir(os.path.dirname(VAULT_DIR)):
             # External drive not mounted — use fallback
-            history_dir = os.path.expanduser("~/.solaris/history")
+            history_dir = os.path.join(SOLARIS_HOME, "history")
         update_history(region_results, history_dir, READINGS_PATH)
     except Exception as e:
         log(f"  History update failed: {e}")
@@ -389,7 +390,7 @@ def main():
     try:
         daily_dir = os.path.join(HISTORY_DIR, "daily")
         if not os.path.isdir(daily_dir):
-            daily_dir = os.path.expanduser("~/.solaris/history/daily")
+            daily_dir = os.path.join(SOLARIS_HOME, "history", "daily")
         trends = get_recent_trends(daily_dir, days=7)
     except Exception as e:
         log(f"  Trend detection failed: {e}")

@@ -554,7 +554,8 @@ def compact_region_summary(region_name, buoy_data, tide_data=None,
     # Third line: mood
     mood = regional_mood(buoy_data, tide_data,
                          sst_val,
-                         chl_data.get("chlorophyll_mg_m3") if chl_data else None)
+                         chl_data.get("chlorophyll_mg_m3") if chl_data else None,
+                         osmc_data=osmc_data)
     lines.append(f"*{mood}*")
 
     return "\n".join(lines)
