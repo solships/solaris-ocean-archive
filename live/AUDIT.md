@@ -1,6 +1,6 @@
 # System audit
 
-*2026-12-14 12:28 UTC*
+*2026-12-14 12:30 UTC*
 
 ## Worth knowing
 
@@ -21,4 +21,4 @@
 | hydrophones live | ok | 6/10 streaming now (rpi_orcasound_lab, rpi_bush_point, rpi_port_townsend, rpi_north_sjc, rpi_andrews_bay, rpi_sunset_bay) |
 | archive rows | ok | 7,009 daily region rows |
 | sea ice record current | ok | 31,858 rows, latest 2026-12-12 (2d old) |
-| backfill progress | ok | 41 region-months built, 0 failed |
+| backfill progress | ok | 0 region-months built, 0 failed |
