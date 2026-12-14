@@ -29,6 +29,12 @@ jobs:
           python-version: '3.11'
 
       - name: Listen
+        # Bounded below the job timeout on purpose. If the fetch overruns, the
+        # step fails but the job survives to the commit below, which persists
+        # timing_state.json. Without that, a run that times out commits nothing,
+        # every source stays due forever, and the workflow never converges: it
+        # would redo the full expensive fetch every hour for good.
+        timeout-minutes: 25
         env:
           SOLARIS_HOME: ${{ github.workspace }}/live/state
           SOLARIS_VAULT: ${{ github.workspace }}/live/vault
@@ -38,6 +44,9 @@ jobs:
           python3 sense/ocean_fetch.py --all
 
       - name: Commit what was heard
+        # always(), so a partial fetch still records what it managed to hear
+        # and what it managed to mark done.
+        if: always()
         run: |
           git config user.name "SOLARIS"
           git config user.email "solarlovesong@gmail.com"
