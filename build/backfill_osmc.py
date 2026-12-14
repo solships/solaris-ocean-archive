@@ -1,0 +1,280 @@
+"""Reconstruct daily ocean state for every SOLARIS region from the NOAA
+Observing System Monitoring Center archive.
+
+Why this exists: for 164 recorded days, seven of thirteen regions held not one
+number. The instruments were reporting the whole time. We were asking NDBC for
+moorings NDBC does not serve, writing down silence when nobody answered, and
+calling it quiet. This goes back and asks the right door for every one of those
+days.
+
+Nothing here is modelled, interpolated or inferred. Every row is an aggregate
+of observations that were actually taken, by instruments that were actually in
+that water, on that day. Rows are marked as reconstructed so they can never be
+mistaken for days SOLARIS witnessed live.
+
+Resumable: completed region-months are recorded in the database, so an
+interrupted run picks up where it stopped.
+"""
+
+import argparse
+import json
+import os
+import sqlite3
+import sys
+import time
+import urllib.error
+import urllib.request
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+
+BASE = "https://osmc.noaa.gov/erddap/tabledap/OSMC_Points.csv"
+UA = {"User-Agent": "solaris-ocean-archive/1.0 (github.com/solships/solaris-ocean-archive)"}
+
+PARAMETERS = ("SST", "WVHT", "WINDSPD", "SLP", "ATMP", "SSS")
+
+# Physical sanity bounds. The raw GTS feed carries platforms with failed or
+# misconfigured sensors: a June reading of -2.8 C turned up in the tropical
+# Indian Ocean. Anything outside these is dropped and counted, never silently.
+BOUNDS = {
+    "SST": (-2.5, 40.0),       # seawater freezes near -1.8 C
+    "WVHT": (0.0, 30.0),       # the largest reliably measured waves
+    "WINDSPD": (0.0, 75.0),    # m/s; 99 is a missing-data sentinel
+    "SLP": (850.0, 1100.0),    # hPa
+    "ATMP": (-70.0, 60.0),     # C
+    "SSS": (0.0, 45.0),        # practical salinity units
+}
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS daily_region (
+    day         TEXT NOT NULL,
+    region_id   TEXT NOT NULL,
+    parameter   TEXT NOT NULL,
+    n           INTEGER NOT NULL,
+    platforms   INTEGER NOT NULL,
+    avg         REAL,
+    min         REAL,
+    max         REAL,
+    p10         REAL,
+    p50         REAL,
+    p90         REAL,
+    n_rejected  INTEGER NOT NULL DEFAULT 0,
+    source      TEXT NOT NULL,
+    provenance  TEXT NOT NULL,
+    built_at    TEXT NOT NULL,
+    PRIMARY KEY (day, region_id, parameter)
+);
+CREATE INDEX IF NOT EXISTS idx_region_param_day ON daily_region(region_id, parameter, day);
+CREATE INDEX IF NOT EXISTS idx_day ON daily_region(day);
+
+CREATE TABLE IF NOT EXISTS region (
+    region_id TEXT PRIMARY KEY,
+    name      TEXT NOT NULL,
+    lat_min   REAL, lat_max REAL, lon_min REAL, lon_max REAL,
+    description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS build_log (
+    region_id  TEXT NOT NULL,
+    year       INTEGER NOT NULL,
+    month      INTEGER NOT NULL,
+    status     TEXT NOT NULL,
+    rows       INTEGER,
+    obs        INTEGER,
+    rejected   INTEGER,
+    seconds    REAL,
+    built_at   TEXT,
+    PRIMARY KEY (region_id, year, month)
+);
+"""
+
+
+def connect(path):
+    db = sqlite3.connect(path, timeout=60)
+    db.executescript(SCHEMA)
+    db.execute("PRAGMA journal_mode=WAL")
+    return db
+
+
+def month_bounds(y, m):
+    return (y, m, y + (m // 12), (m % 12) + 1)
+
+
+def build_url(bbox, y, m):
+    lat0, lat1, lon0, lon1 = bbox
+    y0, m0, y1, m1 = month_bounds(y, m)
+    parm = "~%22(" + "%7C".join(PARAMETERS) + ")%22"
+    return (
+        f"{BASE}?PLATFORM_CODE,parameter,OBSERVATION_VALUE,time"
+        f"&time%3E={y0}-{m0:02d}-01T00:00:00Z"
+        f"&time%3C={y1}-{m1:02d}-01T00:00:00Z"
+        f"&latitude%3E={lat0}&latitude%3C={lat1}"
+        f"&longitude%3E={lon0}&longitude%3C={lon1}"
+        f"&parameter={parm}"
+    )
+
+
+def pct(sorted_vals, q):
+    if not sorted_vals:
+        return None
+    i = int(round(q * (len(sorted_vals) - 1)))
+    return sorted_vals[i]
+
+
+def fetch_month(region_id, bbox, y, m, retries=3):
+    """Returns (rows, n_obs, n_rejected, seconds) or raises."""
+    url = build_url(bbox, y, m)
+    t0 = time.time()
+    raw = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=420) as r:
+                raw = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return [], 0, 0, time.time() - t0   # genuinely no data
+            if attempt == retries - 1:
+                raise
+            time.sleep(5 * (attempt + 1))
+        except Exception:
+            if attempt == retries - 1:
+                raise
+            time.sleep(5 * (attempt + 1))
+
+    # ERDDAP CSV: line 0 column names, line 1 units, then data. Roughly half
+    # the bytes of the JSON encoding for the same query.
+    import csv as _csv
+    import io as _io
+    reader = _csv.reader(_io.StringIO(raw.decode("utf-8", "replace")))
+    try:
+        header = next(reader)
+        next(reader)  # units row
+    except StopIteration:
+        return [], 0, 0, time.time() - t0
+    ci = {c: header.index(c) for c in header}
+
+    vals = defaultdict(list)
+    plats = defaultdict(set)
+    rejected = defaultdict(int)
+    n_obs = 0
+
+    now = datetime.now(timezone.utc)
+    for r in reader:
+        if len(r) < len(header):
+            continue
+        try:
+            v = float(r[ci["OBSERVATION_VALUE"]])
+        except (ValueError, TypeError):
+            continue
+        t = r[ci["time"]]
+        if not t or len(t) < 10:
+            continue
+        day = t[:10]
+        # reject observations stamped in the future
+        if day > now.strftime("%Y-%m-%d"):
+            continue
+        p = r[ci["parameter"]]
+        n_obs += 1
+        lo, hi = BOUNDS.get(p, (float("-inf"), float("inf")))
+        if not (lo <= v <= hi):
+            rejected[(day, p)] += 1
+            continue
+        vals[(day, p)].append(v)
+        plats[(day, p)].add(r[ci["PLATFORM_CODE"]])
+
+    built = now.isoformat()
+    rows = []
+    for (day, p), vs in vals.items():
+        vs.sort()
+        rows.append((
+            day, region_id, p, len(vs), len(plats[(day, p)]),
+            round(sum(vs) / len(vs), 4), vs[0], vs[-1],
+            pct(vs, 0.10), pct(vs, 0.50), pct(vs, 0.90),
+            rejected.get((day, p), 0),
+            "osmc", "archive_backfill", built,
+        ))
+    return rows, n_obs, sum(rejected.values()), time.time() - t0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--db", default=os.path.join(os.path.dirname(__file__), "..", "data", "ocean.sqlite"))
+    ap.add_argument("--registry", default=os.path.expanduser("~/.solaris/ocean_stations.json"))
+    ap.add_argument("--start-year", type=int, default=2018)
+    ap.add_argument("--end-year", type=int, default=datetime.now(timezone.utc).year)
+    ap.add_argument("--workers", type=int, default=8)
+    args = ap.parse_args()
+
+    db = connect(args.db)
+    reg = json.load(open(args.registry))
+
+    for r in reg["regions"]:
+        bb = (r.get("argovis") or {}).get("bbox")
+        if not bb:
+            continue
+        db.execute(
+            "INSERT OR REPLACE INTO region VALUES (?,?,?,?,?,?,?)",
+            (r["id"], r["name"], bb[0], bb[1], bb[2], bb[3], r.get("description", "")),
+        )
+    db.commit()
+
+    done = {(a, b, c) for a, b, c in db.execute(
+        "SELECT region_id, year, month FROM build_log WHERE status='ok'")}
+
+    jobs = []
+    now = datetime.now(timezone.utc)
+    for r in reg["regions"]:
+        bb = (r.get("argovis") or {}).get("bbox")
+        if not bb:
+            continue
+        for y in range(args.start_year, args.end_year + 1):
+            for m in range(1, 13):
+                if y == now.year and m > now.month:
+                    continue
+                if (r["id"], y, m) in done:
+                    continue
+                jobs.append((r["id"], bb, y, m))
+
+    print(f"{len(jobs)} region-months to fetch ({len(done)} already done), {args.workers} workers",
+          flush=True)
+    t_start = time.time()
+    ok = failed = total_rows = 0
+
+    with ThreadPoolExecutor(max_workers=args.workers) as ex:
+        futs = {ex.submit(fetch_month, rid, bb, y, m): (rid, y, m)
+                for rid, bb, y, m in jobs}
+        for i, fut in enumerate(as_completed(futs), 1):
+            rid, y, m = futs[fut]
+            try:
+                rows, n_obs, rej, secs = fut.result()
+                db.executemany(
+                    "INSERT OR REPLACE INTO daily_region VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
+                db.execute("INSERT OR REPLACE INTO build_log VALUES (?,?,?,?,?,?,?,?,?)",
+                           (rid, y, m, "ok", len(rows), n_obs, rej, round(secs, 1),
+                            datetime.now(timezone.utc).isoformat()))
+                db.commit()
+                ok += 1
+                total_rows += len(rows)
+            except Exception as e:
+                db.execute("INSERT OR REPLACE INTO build_log VALUES (?,?,?,?,?,?,?,?,?)",
+                           (rid, y, m, f"error: {type(e).__name__}", 0, 0, 0, 0,
+                            datetime.now(timezone.utc).isoformat()))
+                db.commit()
+                failed += 1
+
+            if i % 10 == 0 or i == len(futs):
+                el = time.time() - t_start
+                rate = i / el if el else 0
+                eta = (len(futs) - i) / rate / 60 if rate else 0
+                print(f"  [{i}/{len(futs)}] ok={ok} failed={failed} rows={total_rows:,} "
+                      f"elapsed={el/60:.0f}m eta={eta:.0f}m", flush=True)
+
+    print(f"\ndone: {ok} ok, {failed} failed, {total_rows:,} daily rows", flush=True)
+    n = db.execute("SELECT COUNT(*) FROM daily_region").fetchone()[0]
+    span = db.execute("SELECT MIN(day), MAX(day) FROM daily_region").fetchone()
+    print(f"database: {n:,} rows, {span[0]} to {span[1]}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
