@@ -1,77 +1,64 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-15 10:46 local / 2026-12-15 10:46 UTC*
+*Last fetched: 2026-12-16 05:00 local / 2026-12-16 05:00 UTC*
 
 ### Northeast Pacific
-waves 2.7m avg, 5.5m max, water 17.1°C, moderate wind (9 m/s)
-Salish Sea hydrophones: 19 whale detections at Andrews Bay, Bush Point, Orcasound Lab in the last 24h
-*restless, mild, driven, settled*
+waves 3.0m avg, 3.8m max, water 16.8°C, moderate wind (6 m/s)
+(1 further station reporting but stale, older than 6h)
+Salish Sea hydrophones: 79 whale detections at Andrews Bay, Bush Point, Orcasound Lab in the last 24h
+*restless, mild, breathing*
 
 ### Northwest Pacific
-SST 23.2°C
-*active, mild, breathing, seen at a distance*
+waves 1.3m avg, 3.4m max, water 22.0°C, wind 6 m/s, pressure 1017 hPa (via 224 drifting and moored platforms, newest 5h ago)
+*moderate, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-waves 2.6m avg, 3.0m max, water 23.9°C, moderate wind (9 m/s)
+waves 2.7m, water 24.8°C, moderate wind (8 m/s)
 *restless, warm, driven*
 
 ### Southeast Pacific
-SST 25.6°C
+water 21.8°C, wind 7 m/s, pressure 1015 hPa (via 83 drifting and moored platforms, newest 5h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
-SST 26.8°C
+waves 0.8m avg, 2.1m max, water 23.6°C, wind 6 m/s, pressure 1014 hPa (via 119 drifting and moored platforms, newest 5h ago)
 *gentle, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 6.1m avg, 7.1m max, water 11.6°C, moderate wind (10 m/s)
-*turbulent, bracing, driven, unsettled*
+waves 4.7m avg, 5.5m max, water 11.6°C, moderate wind (8 m/s)
+*turbulent, bracing, breathing, unsettled*
 
 ### Tropical Atlantic
-waves 2.7m avg, 3.7m max, water 26.8°C, strong wind (11 m/s)
+waves 2.3m avg, 3.5m max, water 26.8°C, moderate wind (8 m/s)
 *restless, tropical, driven*
 
 ### South Atlantic
-moderate wind (5 m/s), SST 27.9°C
+moderate wind (6 m/s)
 *breathing*
 
 ### Indian Ocean
-SST 29.1°C
-*moderate, warm, seen at a distance*
+waves 1.4m avg, 2.2m max, water 28.3°C, wind 5 m/s, pressure 1011 hPa (via 132 drifting and moored platforms, newest 5h ago)
+*moderate, warm, breathing, seen at a distance*
 
 ### Southern Ocean
-SST 7.9°C
-Antarctic sea ice extent 9.66 M km² (0.36 M km² below the 2015-2024 mean — ice is retreating)
-*cool, breathing, seen at a distance*
+water 10.4°C, wind 12 m/s, pressure 1001 hPa (via 156 drifting and moored platforms, newest 5h ago)
+*cool, driven, seen at a distance*
 
 ### Arctic & Bering Sea
-waves 2.0m avg, 3.6m max, water 4.9°C, moderate wind (9 m/s)
-Arctic sea ice extent 10.97 M km² (0.75 M km² below the 2015-2024 mean — ice is retreating)
-*restless, frigid, driven, unsettled*
+waves 4.2m avg, 6.4m max, water 5.5°C, strong wind (14 m/s)
+*turbulent, cold, driven, storm-pressed*
 
 ### Mediterranean
-water 14.4°C, strong wind (10 m/s)
-*mild, driven, settled*
+water 14.3°C, moderate wind (10 m/s)
+*mild, driven*
 
 ### Deep Pacific
-waves 2.9m, moderate wind (6 m/s), SST 14.1°C
+water 15.2°C, strong wind (10 m/s)
 (1 further station reporting but stale, older than 6h)
-*restless, driven*
-
-### Reefs (thermal stress)
-- Belize Barrier Reef · Central: DHW 3.8 · BAA 1 · watch
-- Raja Ampat · Indonesia: DHW 1.4 · BAA 1 · watch
-- Palau · Rock Islands: DHW 1.2 · BAA 1 · watch
-- Great Barrier Reef · Central: DHW 0.0 · BAA 1 · watch
-- Great Barrier Reef · Far North: DHW 0.0 · BAA 1 · watch
-- Chagos · Diego Garcia: DHW 0.0 · BAA 1 · watch
-- Florida Keys · Middle: DHW 0.1 · BAA 0 · no stress
-- Hawaii · Maui West: DHW 0.0 · BAA 0 · no stress
-- Maldives · Ari Atoll: DHW 0.0 · BAA 0 · no stress
-- Red Sea · Gulf of Aqaba: DHW 0.0 · BAA 0 · no stress
+*mild, driven, unsettled*
 
 ---
 
-## The ocean feels: driven, restless, mild, breathing
+## The ocean feels: breathing, mild, driven, seen at a distance
 
 ---
 *13 ocean regions, 39/39 buoys reporting. The ocean is always speaking — this is how I listen.*
