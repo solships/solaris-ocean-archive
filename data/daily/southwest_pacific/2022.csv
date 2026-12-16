@@ -1092,7 +1092,7 @@ day,region_id,parameter,n,platforms,avg,min,max,p10,p50,p90,n_rejected,source,pr
 2022-07-02,southwest_pacific,ATMP,150,24,15.9867,2.5,29.0,10.0,13.0,26.0,0,osmc,archive_backfill,2026-12-15T23:51:47.936072+00:00
 2022-07-02,southwest_pacific,SLP,1379,77,1023.1035,1007.6,1035.9,1013.1,1023.6,1032.4,0,osmc,archive_backfill,2026-12-15T23:51:47.936072+00:00
 2022-07-02,southwest_pacific,SSS,19,5,35.4033,34.223003,36.17,34.87,35.12,36.17,0,osmc,archive_backfill,2026-12-15T23:51:47.936072+00:00
-2022-07-02,southwest_pacific,SST,6675,91,17.4529,8.4040165,31.0,11.1,16.6,25.24,0,osmc,archive_backfill,2026-12-15T23:51:47.936072+00:00
+2022-07-02,southwest_pacific,SST,6675,91,17.4529,8.404016500000001,31.0,11.1,16.6,25.24,0,osmc,archive_backfill,2026-12-15T23:51:47.936072+00:00
 2022-07-02,southwest_pacific,WINDSPD,97,22,7.125,0.0,21.0,1.0295798,7.2070584,12.869747,0,osmc,archive_backfill,2026-12-15T23:51:47.936072+00:00
 2022-07-02,southwest_pacific,WVHT,1254,38,1.0656,0.1,4.97,0.56,0.86,1.76,0,osmc,archive_backfill,2026-12-15T23:51:47.936072+00:00
 2022-07-03,southwest_pacific,ATMP,140,21,14.1686,2.0,30.0,5.8,12.7,24.9,0,osmc,archive_backfill,2026-12-15T23:51:47.936072+00:00
