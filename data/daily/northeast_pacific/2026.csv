@@ -1,10 +1,10 @@
 day,region_id,parameter,n,platforms,avg,min,max,p10,p50,p90,n_rejected,source,provenance,built_at
-2026-01-01,northeast_pacific,ATMP,5473,96,10.2416,-0.3,39.6,3.9,10.3,16.4,60,osmc,archive_backfill,2026-12-14T10:29:31.284315+00:00
-2026-01-01,northeast_pacific,SLP,10567,123,1012.2223,994.3,1020.0,1008.3,1012.3,1016.3,0,osmc,archive_backfill,2026-12-14T10:29:31.284315+00:00
+2026-01-01,northeast_pacific,ATMP,83,83,10.5735,0.6,38.8,5.1,10.3,15.6,0,osmc,archive_backfill,2026-12-15T22:33:47.423793+00:00
+2026-01-01,northeast_pacific,SLP,113,113,1013.8319,998.9,1019.1,1011.5,1014.0,1016.9,0,osmc,archive_backfill,2026-12-15T22:33:47.423793+00:00
 2026-01-01,northeast_pacific,SSS,53,6,29.8945,0.0,33.31,32.2,33.18,33.3,0,osmc,archive_backfill,2026-12-14T10:29:31.284315+00:00
-2026-01-01,northeast_pacific,SST,5903,111,12.355,0.0,20.18,9.2,11.9,17.0,0,osmc,archive_backfill,2026-12-14T10:29:31.284315+00:00
-2026-01-01,northeast_pacific,WINDSPD,9904,88,3.3568,0.0,14.414117,0.5147899,2.5739496,7.0,0,osmc,archive_backfill,2026-12-14T10:29:31.284315+00:00
-2026-01-01,northeast_pacific,WVHT,2644,67,1.3674,0.0,2.9,0.3,1.5,2.1,1,osmc,archive_backfill,2026-12-14T10:29:31.284315+00:00
+2026-01-01,northeast_pacific,SST,96,96,13.4186,6.5,20.18,9.3,13.2,17.3,0,osmc,archive_backfill,2026-12-15T22:33:47.423793+00:00
+2026-01-01,northeast_pacific,WINDSPD,80,80,3.8887,0.0,11.0,0.5147899,3.0,8.751429,0,osmc,archive_backfill,2026-12-15T22:33:47.423793+00:00
+2026-01-01,northeast_pacific,WVHT,65,65,1.0851,0.1,2.7,0.24,1.1,2.0,0,osmc,archive_backfill,2026-12-15T22:33:47.423793+00:00
 2026-01-02,northeast_pacific,ATMP,5534,104,11.4741,3.2,39.4,5.6,12.9,16.3,0,osmc,archive_backfill,2026-12-14T10:29:31.284315+00:00
 2026-01-02,northeast_pacific,SLP,11201,132,1012.5612,988.2,1021.0,1008.0,1012.5,1018.1,0,osmc,archive_backfill,2026-12-14T10:29:31.284315+00:00
 2026-01-02,northeast_pacific,SSS,66,7,23.4902,0.0,33.31,0.0,32.92,33.3,0,osmc,archive_backfill,2026-12-14T10:29:31.284315+00:00
