@@ -1,6 +1,10 @@
 # System audit
 
-*2026-12-17 13:27 UTC*
+*2026-12-18 12:59 UTC*
+
+## Broken
+
+- **live ocean state fresh**: self-reported fetch 4.9h ago (2026-12-18 08:05 UTC)
 
 ## Worth knowing
 
@@ -13,12 +17,12 @@
 | site reachable | ok | https://currentsolaris.vercel.app responded |
 | site shows a current bulletin | ok | today's or yesterday's date present |
 | domain serves the site | warn | currentsolaris.com resolves but will not serve: URLError. The nameservers read failed-whois-verification, verify-contact-details, so the registrar has suspended it pending ICANN contact verification. Click the Namecheap email, then point an A record at 76.76.21.21. |
-| live ocean state fresh | ok | self-reported fetch 2.6h ago (2026-12-17 10:54 UTC) |
+| live ocean state fresh | critical | self-reported fetch 4.9h ago (2026-12-18 08:05 UTC) |
 | regions reporting | ok | 0 of 13 regions have nothing to report |
 | no false silence | ok | no region is being called quiet without data |
 | NDBC stations alive | ok | 39/39 responding |
-| OSMC backfill source | ok | 433 Indian Ocean observations in the last 18h |
+| OSMC backfill source | ok | 428 Indian Ocean observations in the last 18h |
 | hydrophones live | ok | 7/10 streaming now (rpi_orcasound_lab, rpi_bush_point, rpi_port_townsend, rpi_north_sjc, rpi_andrews_bay, rpi_sunset_bay, rpi_point_robinson) |
 | archive rows | ok | 174,026 daily region rows |
-| sea ice record current | ok | 31,864 rows, latest 2026-12-15 (2d old) |
+| sea ice record current | ok | 31,866 rows, latest 2026-12-16 (2d old) |
 | backfill progress | ok | 1404 region-months built, 0 failed |
