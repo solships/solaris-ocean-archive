@@ -37,7 +37,7 @@ from ocean_lib.registry import (
 from ocean_lib.timing import (
     load_state, save_state, is_due, mark_done, sources_due,
 )
-from ocean_lib.fetch_ndbc import fetch_buoys
+from ocean_lib.fetch_ndbc import fetch_buoys, save_buoys, load_buoys
 from ocean_lib.fetch_osmc import fetch_osmc_region, save_osmc, load_osmc
 from ocean_lib.fetch_tides import fetch_tide_stations
 from ocean_lib.fetch_erddap import fetch_erddap_for_region
@@ -93,18 +93,26 @@ def fetch_region(region, timing_state, force=False):
     ]
     log(f"  Sources due: {', '.join(due) if due else 'none'}")
 
+    # What the registry holds here, as distinct from what this run fetched.
+    # The translator needs both to tell "no instruments in this water" from
+    # "instruments we did not ask".
+    result["_configured_buoys"] = len(get_buoys(region))
+
     # NDBC buoys
     if "ndbc" in due:
         buoys = get_buoys(region)
         if buoys:
             log(f"  Fetching {len(buoys)} buoys...")
             result["buoys"] = fetch_buoys(buoys)
+            save_buoys(region_id, result["buoys"])
             mark_done(timing_state, "ndbc", region_id)
         else:
             result["buoys"] = {}
     else:
-        result["buoys"] = {}
-        log(f"  Buoys: not due yet")
+        # Not due is not the same as nothing there. Serve the stored readings,
+        # re-aged from their own timestamps, so a run that skipped the fetch
+        # does not publish silence over stations that are reporting.
+        result["buoys"] = load_buoys(region_id)
 
     # Tide stations
     if "tides" in due:

@@ -1,5 +1,7 @@
 """Fetch and parse NDBC buoy real-time data."""
 
+import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
@@ -93,6 +95,71 @@ def fetch_buoys(buoy_list, max_workers=16):
     log(f"  Buoys: {got}/{len(buoy_list)} reporting"
         + (f", {stale} stale (>6h)" if stale else ""))
     return results
+
+
+# --- persistence between runs -------------------------------------------
+#
+# A reading does not stop being true because this minute's run did not ask for
+# it. The buoys are on a thirty-minute cadence and the listening loop beats
+# every thirty minutes, so any jitter lands a run where nothing is due. Without
+# this, such a run handed the translator an empty dict and it published "no
+# instruments in this water" over thirty-nine stations that were all reporting:
+# the original false-silence bug, arriving by a different road.
+#
+# Caching here is safe for the same reason it is safe for OSMC. Every record
+# carries its own YY/MM/DD/hh/mm, so age is always recomputed from the
+# observation, never from when we happened to store it. A cached reading gets
+# older on schedule, is excluded from the averages once it passes the
+# translator's six-hour staleness line, and is dropped entirely past a day.
+
+CACHE_PATH = os.path.join(
+    os.environ.get("SOLARIS_HOME", os.path.expanduser("~/.solaris")),
+    "buoy_cache.json")
+CACHE_MAX_AGE_HOURS = 24.0
+
+
+def _load_cache():
+    try:
+        with open(CACHE_PATH) as f:
+            return json.load(f)
+    except (IOError, ValueError):
+        return {}
+
+
+def save_buoys(region_id, results):
+    """Persist this region's buoy readings for runs where NDBC is not due."""
+    if not results:
+        return
+    cache = _load_cache()
+    cache[region_id] = {k: v for k, v in results.items() if v is not None}
+    try:
+        os.makedirs(os.path.dirname(CACHE_PATH), exist_ok=True)
+        with open(CACHE_PATH, "w") as f:
+            json.dump(cache, f)
+    except IOError:
+        log("  Buoys: could not write cache")
+
+
+def load_buoys(region_id):
+    """Return the last stored readings for a region, re-aged from their own
+    timestamps. Records older than a day are dropped rather than served."""
+    stored = _load_cache().get(region_id) or {}
+    out = {}
+    for sid, record in stored.items():
+        if not record:
+            continue
+        age = _record_age_hours(record)
+        if age is None or age > CACHE_MAX_AGE_HOURS:
+            continue
+        record = dict(record)
+        record["_age_hours"] = age
+        record["_from_cache"] = True
+        out[sid] = record
+    if out:
+        freshest = min(v["_age_hours"] for v in out.values())
+        log(f"  Buoys: not due; reusing {len(out)} stored readings "
+            f"(freshest {freshest:.1f}h old)")
+    return out
 
 
 def buoy_timestamp(record):

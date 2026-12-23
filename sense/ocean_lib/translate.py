@@ -419,7 +419,7 @@ def describe_osmc(osmc):
 def compact_region_summary(region_name, buoy_data, tide_data=None,
                            sst_data=None, chl_data=None, argo_data=None,
                            sea_ice_data=None, orca_data=None, obis_whales=None,
-                           osmc_data=None):
+                           osmc_data=None, configured_buoys=None):
     """Build a 2-3 line compact summary for a region.
 
     This is what goes into ocean_current.md — the file I read at startup.
@@ -495,10 +495,16 @@ def compact_region_summary(region_name, buoy_data, tide_data=None,
             lines.append(f"({stale} further station{'s' if stale != 1 else ''} "
                          f"reporting but stale, older than {STALE_AFTER_HOURS:.0f}h)")
     else:
-        # Three different silences, and they are not the same thing.
+        # Four different silences, and they are not the same thing. The
+        # distinction that matters most: an empty result means this run holds
+        # no reading, which is not the same as there being nothing to read.
+        # total_buoys counts what was fetched; configured_buoys counts what the
+        # registry says is actually moored in that water.
         osmc_line = describe_osmc(osmc_data)
         if osmc_line:
             lines.append(osmc_line)
+        elif total_buoys == 0 and configured_buoys:
+            lines.append(f"{configured_buoys} stations here, no reading on hand")
         elif total_buoys == 0:
             lines.append("no instruments in this water")
         elif stale:
@@ -717,6 +723,7 @@ def build_compact_output(region_results, fetch_time, trends=None,
             orca_data=orca_data,
             obis_whales=obis_whales,
             osmc_data=osmc_data,
+            configured_buoys=data.get("_configured_buoys"),
         )
 
         mood = regional_mood(
