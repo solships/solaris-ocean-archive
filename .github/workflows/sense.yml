@@ -76,6 +76,12 @@ jobs:
               break
             fi
 
+            # Take any code pushed since this run started. A run lasting five
+            # and a half hours otherwise keeps listening with whatever was on
+            # disk at checkout, so a fix landed mid-run would not take effect
+            # until the next trigger, which may be most of a day away.
+            git pull --rebase --autostash -q origin main || true
+
             echo "--- fetch $((heard + failed + 1)) at $(date -u +'%H:%M:%S UTC') ---"
             # Bounded so one wedged source cannot consume the whole run. A
             # failure is logged and the beat continues: the next fetch is
