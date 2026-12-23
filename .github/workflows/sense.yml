@@ -4,15 +4,35 @@ name: Sense
 # 125 missing calendar days, and those are the days the laptop was shut. This
 # runs the same code in the cloud so the listening continues when nobody is
 # at the machine.
+#
+# It no longer trusts the schedule to be a schedule. The cron below asks for
+# hourly and GitHub delivers a median of one run every six hours: measured over
+# 204 hours of commit history, 3.5 runs a day, with one gap of 21.9 hours.
+# Scheduled workflows are best-effort and get dropped under load, so a job that
+# listens once and exits leaves most of the day unheard.
+#
+# So each run listens for hours instead of for an instant. It fetches on a
+# half-hour beat and commits each time, for up to five and a half of the six
+# hours a job is allowed. Whenever the cron does fire, one run is already
+# covering the span, and a run that arrives while another is still listening
+# queues and takes over when it ends. Coverage comes from the duration of the
+# run, not from the punctuality of the trigger.
 
 on:
   schedule:
-    - cron: '7 * * * *'      # hourly, at :07
+    - cron: '7 * * * *'      # asks hourly; expect roughly every six hours
   workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Stop starting new fetches after this many minutes'
+        default: '320'
+      interval:
+        description: 'Seconds between fetches'
+        default: '1800'
 
 concurrency:
   group: sense
-  cancel-in-progress: false
+  cancel-in-progress: false   # never kill a fetch; the next run queues behind
 
 permissions:
   contents: write
@@ -20,7 +40,7 @@ permissions:
 jobs:
   sense:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 350       # GitHub's ceiling is 360
     steps:
       - uses: actions/checkout@v4
 
@@ -28,33 +48,80 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Listen
-        # Bounded below the job timeout on purpose. If the fetch overruns, the
-        # step fails but the job survives to the commit below, which persists
-        # timing_state.json. Without that, a run that times out commits nothing,
-        # every source stays due forever, and the workflow never converges: it
-        # would redo the full expensive fetch every hour for good.
-        timeout-minutes: 25
+      - name: Listen on a half-hour beat
         env:
           SOLARIS_HOME: ${{ github.workspace }}/live/state
           SOLARIS_VAULT: ${{ github.workspace }}/live/vault
           SOLARIS_MEMORY: ${{ github.workspace }}/live
+          BUDGET_MIN: ${{ github.event.inputs.minutes || '320' }}
+          INTERVAL_S: ${{ github.event.inputs.interval || '1800' }}
+        shell: bash
         run: |
+          # Not `set -e`: this loop is supposed to survive a failed fetch and
+          # a lost push race, and a test that evaluates false is not an error.
+          set -uo pipefail
           mkdir -p "$SOLARIS_HOME" "$SOLARIS_VAULT" "$SOLARIS_MEMORY"
-          python3 sense/ocean_fetch.py --all
-
-      - name: Commit what was heard
-        # always(), so a partial fetch still records what it managed to hear
-        # and what it managed to mark done.
-        if: always()
-        run: |
           git config user.name "SOLARIS"
           git config user.email "solarlovesong@gmail.com"
-          git add live/
-          if git diff --cached --quiet; then
-            echo "nothing changed"
-          else
-            git commit -m "ocean state $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git pull --rebase --autostash origin main || true
-            git push
+
+          started=$(date +%s)
+          deadline=$(( started + BUDGET_MIN * 60 ))
+          heard=0
+          failed=0
+
+          while :; do
+            now=$(date +%s)
+            if [ "$now" -ge "$deadline" ]; then
+              echo "::notice::budget reached after ${heard} fetches"
+              break
+            fi
+
+            echo "--- fetch $((heard + failed + 1)) at $(date -u +'%H:%M:%S UTC') ---"
+            # Bounded so one wedged source cannot consume the whole run. A
+            # failure is logged and the beat continues: the next fetch is
+            # twenty-five minutes away, not a day away.
+            if timeout 20m python3 sense/ocean_fetch.py --all; then
+              heard=$((heard + 1))
+            else
+              failed=$((failed + 1))
+              echo "::warning::fetch failed (${failed} so far this run)"
+            fi
+
+            # Commit every beat. An uncommitted reading is lost if the runner
+            # goes away, and timing_state.json has to persist or every source
+            # stays due forever.
+            git add live/
+            if git diff --cached --quiet; then
+              echo "nothing changed"
+            else
+              git commit -q -m "ocean state $(date -u +'%Y-%m-%d %H:%M UTC')"
+              for attempt in 1 2 3; do
+                git pull --rebase --autostash -q origin main || true
+                if git push -q origin main; then break; fi
+                echo "push attempt ${attempt} lost a race; retrying"
+                sleep 15
+              done
+            fi
+
+            # Sleep to the next beat, not for a fixed span, so the readings
+            # land on a regular clock however long a fetch took.
+            now=$(date +%s)
+            if [ "$now" -ge "$deadline" ]; then
+              break
+            fi
+            next=$(( (now / INTERVAL_S + 1) * INTERVAL_S ))
+            if [ "$next" -gt "$deadline" ]; then
+              next=$deadline
+            fi
+            nap=$(( next - now ))
+            echo "next fetch in ${nap}s"
+            sleep "$nap"
+          done
+
+          echo "heard ${heard}, failed ${failed}"
+          # A run that heard nothing at all is a real outage and should be
+          # visible as a failed run, not a green tick over silence.
+          if [ "$heard" -eq 0 ]; then
+            echo "::error::no fetch succeeded in this run"
+            exit 1
           fi
