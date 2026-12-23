@@ -43,6 +43,10 @@ ORCA_NODES = ["rpi_orcasound_lab", "rpi_bush_point", "rpi_port_townsend",
 results = []
 
 
+# Facts one check learns that another needs in order to spot a contradiction.
+STATE = {}
+
+
 def check(name, level, ok, detail):
     results.append({"name": name, "level": level, "ok": ok, "detail": detail})
     mark = "ok  " if ok else ("FAIL" if level == "critical" else "warn")
@@ -137,6 +141,7 @@ def check_stations():
         res = list(ex.map(one, buoys))
     dead = [s for s, alive in res if not alive]
     alive = len(res) - len(dead)
+    STATE["ndbc_alive"] = alive
     check("NDBC stations alive", "critical", not dead,
           f"{alive}/{len(res)} responding"
           + (f"; dead: {', '.join(dead)}" if dead else ""))
@@ -239,9 +244,41 @@ def check_live_state():
     age_h = (NOW - stamped).total_seconds() / 3600.0
     check("live ocean state fresh", "critical", age_h <= 3,
           f"self-reported fetch {age_h:.1f}h ago ({m.group(1)} UTC)")
-    silent = body.count("no instruments in this water") + body.count("none reporting")
+    silent = (body.count("no instruments in this water")
+              + body.count("none reporting")
+              + body.count("no reading on hand"))
     check("regions reporting", "warn", silent <= 2,
           f"{silent} of 13 regions have nothing to report")
+
+    # The contradiction that got published on 2026-12-23: eight regions saying
+    # they held no instruments while every station in them was answering. A
+    # region can be genuinely empty water, and it can hold stations that have
+    # gone quiet, but it cannot hold live stations and no reading at once.
+    #
+    # Keyed on the registry rather than on a phrase, so it catches the wording
+    # that actually broke and any future rewording of it. Only a region with no
+    # stations configured may honestly call its water empty.
+    try:
+        reg = json.load(open(os.path.join(ROOT, "sense", "ocean_stations.json")))
+        stationless = sum(1 for r in reg["regions"] if not r.get("buoys"))
+    except Exception:
+        stationless = None
+
+    claims_empty = (body.count("no instruments in this water")
+                    + body.count("no reading on hand"))
+    alive = STATE.get("ndbc_alive")
+    if alive is None or stationless is None:
+        check("state matches the instruments", "warn", True,
+              "station health or registry not known this run")
+    else:
+        consistent = not (alive > 0 and claims_empty > stationless)
+        check("state matches the instruments", "critical", consistent,
+              f"{claims_empty} regions claim no reading, and {stationless} "
+              f"genuinely hold no stations"
+              if consistent else
+              f"{claims_empty} regions claim no reading but only {stationless} "
+              f"hold no stations, while {alive} stations are answering; the "
+              f"state is being written from a gap in the fetch, not the water")
     if "quiet — the instruments are silent" in body or "quiet, the instruments are silent" in body:
         check("no false silence", "critical", False,
               "the old 'quiet' wording is back; a region with no data is being "
@@ -252,7 +289,10 @@ def check_live_state():
 
 def main():
     print(f"SOLARIS system audit  {NOW.isoformat()}\n", flush=True)
-    for fn in (check_site, check_domain, check_live_state, check_stations,
+    # check_stations before check_live_state: the state check compares what the
+    # published file claims against whether the instruments are actually
+    # answering, and it can only do that once it knows.
+    for fn in (check_site, check_domain, check_stations, check_live_state,
                check_osmc, check_hydrophones, check_archive):
         try:
             fn()
