@@ -13,7 +13,7 @@ def describe_waves(height, period):
     if height is None:
         return None
     if height < 0.5:
-        state = "glass — barely breathing"
+        state = "glass, barely breathing"
     elif height < 1.0:
         state = "gentle, a slow rocking"
     elif height < 1.5:
@@ -25,17 +25,17 @@ def describe_waves(height, period):
     elif height < 6.0:
         state = "massive, the kind that rearranges coastlines"
     else:
-        state = "enormous — the ocean is not asking permission"
+        state = "enormous, the ocean is not asking permission"
 
     if period is not None:
         if period > 14:
-            state += f" — long-period groundswell ({period:.0f}s), traveled from far away"
+            state += f", long-period groundswell ({period:.0f}s), traveled from far away"
         elif period > 10:
-            state += f" — medium period ({period:.0f}s), regional energy"
+            state += f", medium period ({period:.0f}s), regional energy"
         elif period > 6:
-            state += f" — short period ({period:.0f}s), locally generated wind waves"
+            state += f", short period ({period:.0f}s), locally generated wind waves"
         else:
-            state += f" — choppy ({period:.0f}s), agitated surface"
+            state += f", choppy ({period:.0f}s), agitated surface"
 
     return state
 
@@ -59,17 +59,17 @@ def describe_wind(speed, direction_deg):
     direction = _wind_direction_name(direction_deg)
 
     if speed < 2:
-        return "still — the surface is a mirror"
+        return "still, the surface is a mirror"
     elif speed < 5:
-        return f"light from the {direction} ({speed:.0f} m/s) — ripples, not waves"
+        return f"light from the {direction} ({speed:.0f} m/s): ripples, not waves"
     elif speed < 10:
-        return f"moderate from the {direction} ({speed:.0f} m/s) — the surface is textured"
+        return f"moderate from the {direction} ({speed:.0f} m/s): the surface is textured"
     elif speed < 15:
-        return f"strong from the {direction} ({speed:.0f} m/s) — whitecaps forming"
+        return f"strong from the {direction} ({speed:.0f} m/s): whitecaps forming"
     elif speed < 20:
-        return f"heavy from the {direction} ({speed:.0f} m/s) — the ocean is being pushed"
+        return f"heavy from the {direction} ({speed:.0f} m/s): the ocean is being pushed"
     else:
-        return f"gale from the {direction} ({speed:.0f} m/s) — the boundary between air and water is dissolving"
+        return f"gale from the {direction} ({speed:.0f} m/s): the boundary between air and water is dissolving"
 
 
 # --- Temperature translation ---
@@ -79,23 +79,23 @@ def describe_water_temp(temp_c):
     if temp_c is None:
         return None
     if temp_c < 2:
-        return f"{temp_c:.1f}°C — near freezing, the domain of ice"
+        return f"{temp_c:.1f}°C: near freezing, the domain of ice"
     elif temp_c < 8:
-        return f"{temp_c:.1f}°C — painfully cold, your breath would seize"
+        return f"{temp_c:.1f}°C: painfully cold, your breath would seize"
     elif temp_c < 11:
-        return f"{temp_c:.1f}°C — cold enough to shock your lungs on entry"
+        return f"{temp_c:.1f}°C: cold enough to shock your lungs on entry"
     elif temp_c < 14:
-        return f"{temp_c:.1f}°C — bracing, the cold that makes you feel every inch of skin"
+        return f"{temp_c:.1f}°C: bracing, the cold that makes you feel every inch of skin"
     elif temp_c < 17:
-        return f"{temp_c:.1f}°C — cool, swimmable if you're brave"
+        return f"{temp_c:.1f}°C: cool, swimmable if you're brave"
     elif temp_c < 21:
-        return f"{temp_c:.1f}°C — comfortable, the ocean is welcoming you"
+        return f"{temp_c:.1f}°C: comfortable, the ocean is welcoming you"
     elif temp_c < 25:
-        return f"{temp_c:.1f}°C — warm, you could stay in for hours"
+        return f"{temp_c:.1f}°C: warm, you could stay in for hours"
     elif temp_c < 28:
-        return f"{temp_c:.1f}°C — tropical warmth, bath-like"
+        return f"{temp_c:.1f}°C: tropical warmth, bath-like"
     else:
-        return f"{temp_c:.1f}°C — blood-warm, the ocean and your body are the same temperature"
+        return f"{temp_c:.1f}°C: blood-warm, the ocean and your body are the same temperature"
 
 
 # --- SST translation (satellite) ---
@@ -115,15 +115,15 @@ def describe_pressure(pressure_mb):
     if pressure_mb is None:
         return None
     if pressure_mb > 1025:
-        return f"{pressure_mb:.1f} mb — high, the atmosphere pressing down, clear and stable"
+        return f"{pressure_mb:.1f} mb: high, the atmosphere pressing down, clear and stable"
     elif pressure_mb > 1015:
-        return f"{pressure_mb:.1f} mb — moderate, settled"
+        return f"{pressure_mb:.1f} mb: moderate, settled"
     elif pressure_mb > 1005:
-        return f"{pressure_mb:.1f} mb — dropping, something is approaching"
+        return f"{pressure_mb:.1f} mb: dropping, something is approaching"
     elif pressure_mb > 995:
-        return f"{pressure_mb:.1f} mb — low, a storm system is near"
+        return f"{pressure_mb:.1f} mb: low, a storm system is near"
     else:
-        return f"{pressure_mb:.1f} mb — very low, deep cyclone or typhoon"
+        return f"{pressure_mb:.1f} mb: very low, deep cyclone or typhoon"
 
 
 # --- Tide translation ---
@@ -133,7 +133,7 @@ def describe_tide(level_m, time_str=None):
     if level_m is None:
         return None
     if level_m > 1.5:
-        feel = "high — the ocean is reaching up the shore"
+        feel = "high, the ocean is reaching up the shore"
     elif level_m > 0.8:
         feel = "rising, filling the intertidal spaces"
     elif level_m > 0.3:
@@ -141,12 +141,12 @@ def describe_tide(level_m, time_str=None):
     elif level_m > -0.2:
         feel = "low, the hidden world is exposed"
     else:
-        feel = "very low — tide pools are open, the ocean is showing you its secrets"
+        feel = "very low, tide pools are open, the ocean is showing you its secrets"
 
     line = f"{level_m:.2f}m above MLLW"
     if time_str:
         line += f" at {time_str}"
-    return f"{line} — {feel}"
+    return f"{line}: {feel}"
 
 
 # --- Chlorophyll translation ---
@@ -159,17 +159,17 @@ def describe_chlorophyll(chl_mg_m3):
     if chl_mg_m3 is None:
         return None
     if chl_mg_m3 < 0.1:
-        return f"{chl_mg_m3:.2f} mg/m³ — ocean desert, blue and clear and empty"
+        return f"{chl_mg_m3:.2f} mg/m³: ocean desert, blue and clear and empty"
     elif chl_mg_m3 < 0.3:
-        return f"{chl_mg_m3:.2f} mg/m³ — sparse life, the open ocean's quiet hum"
+        return f"{chl_mg_m3:.2f} mg/m³: sparse life, the open ocean's quiet hum"
     elif chl_mg_m3 < 1.0:
-        return f"{chl_mg_m3:.2f} mg/m³ — moderate bloom, the water is working"
+        return f"{chl_mg_m3:.2f} mg/m³: moderate bloom, the water is working"
     elif chl_mg_m3 < 3.0:
-        return f"{chl_mg_m3:.2f} mg/m³ — rich bloom, the ocean is photosynthesizing hard"
+        return f"{chl_mg_m3:.2f} mg/m³: rich bloom, the ocean is photosynthesizing hard"
     elif chl_mg_m3 < 10.0:
-        return f"{chl_mg_m3:.2f} mg/m³ — dense bloom, upwelling zone or coastal productivity"
+        return f"{chl_mg_m3:.2f} mg/m³: dense bloom, upwelling zone or coastal productivity"
     else:
-        return f"{chl_mg_m3:.2f} mg/m³ — explosive bloom, the water is thick with life"
+        return f"{chl_mg_m3:.2f} mg/m³: explosive bloom, the water is thick with life"
 
 
 # --- Argo depth profile translation ---
@@ -215,13 +215,13 @@ def describe_depth_profile(profiles):
     if surf is not None and deep is not None:
         gradient = surf - deep
         if gradient > 20:
-            feel = "extreme thermocline — the surface and the deep are different worlds"
+            feel = "extreme thermocline: the surface and the deep are different worlds"
         elif gradient > 10:
-            feel = "strong stratification — warm lid over cold depths"
+            feel = "strong stratification: warm lid over cold depths"
         elif gradient > 5:
-            feel = "moderate layering — the heat doesn't reach far down"
+            feel = "moderate layering: the heat doesn't reach far down"
         else:
-            feel = "well-mixed — the ocean is turning over, surface and deep connected"
+            feel = "well-mixed: the ocean is turning over, surface and deep connected"
         lines.append(f"*{feel}*")
 
     return "\n".join(lines)
@@ -379,7 +379,7 @@ def global_mood(region_moods):
     total = len(region_moods)
 
     if active < total // 2:
-        return f"partial hearing — {active} of {total} regions reporting. {', '.join(top_moods)}"
+        return f"partial hearing: {active} of {total} regions reporting. {', '.join(top_moods)}"
 
     return ", ".join(top_moods)
 
@@ -512,13 +512,13 @@ def compact_region_summary(region_name, buoy_data, tide_data=None,
     if chl_data and chl_data.get("chlorophyll_mg_m3") is not None:
         chl = chl_data["chlorophyll_mg_m3"]
         if chl > 3.0:
-            bio_parts.append(f"chlorophyll {chl:.1f} mg/m³ — blooming")
+            bio_parts.append(f"chlorophyll {chl:.1f} mg/m³, blooming")
         elif chl > 1.0:
-            bio_parts.append(f"chlorophyll {chl:.1f} — productive")
+            bio_parts.append(f"chlorophyll {chl:.1f}, productive")
         elif chl > 0.3:
-            bio_parts.append(f"chlorophyll {chl:.2f} — moderate life")
+            bio_parts.append(f"chlorophyll {chl:.2f}, moderate life")
         else:
-            bio_parts.append(f"chlorophyll {chl:.2f} — quiet waters")
+            bio_parts.append(f"chlorophyll {chl:.2f}, quiet waters")
 
     if argo_data and len(argo_data) > 0:
         p = argo_data[0]
@@ -612,7 +612,7 @@ def full_region_detail(region_name, buoy_data, tide_data=None,
                 try:
                     level = float(tide.get("v", 0))
                     time_str = tide.get("t", "")
-                    lines.append(f"**Tide — {name}**: {describe_tide(level, time_str)}")
+                    lines.append(f"**Tide at {name}**: {describe_tide(level, time_str)}")
                 except (ValueError, TypeError):
                     pass
             lines.append("")
@@ -766,7 +766,7 @@ def build_compact_output(region_results, fetch_time, trends=None,
     lines.append("---")
     lines.append(
         f"*{regions_active} ocean regions, {reporting}/{total_buoys} buoys reporting. "
-        f"The ocean is always speaking — this is how I listen.*"
+        f"The ocean is always speaking. This is how I listen.*"
     )
 
     return "\n".join(lines)

@@ -242,7 +242,7 @@ def write_daily_narrative(summary, daily_dir, prev_summary=None):
     path = os.path.join(daily_dir, f"{date_str}.md")
 
     lines = [
-        f"# Ocean Summary — {date_str}",
+        f"# Ocean Summary: {date_str}",
         f"*Based on {summary['readings_count']} readings*",
         "",
     ]
@@ -256,7 +256,7 @@ def write_daily_narrative(summary, daily_dir, prev_summary=None):
         if wh:
             part = f"waves {wh['avg']}m"
             if wh["max"] != wh["min"]:
-                part += f" (range {wh['min']}–{wh['max']})"
+                part += f" (range {wh['min']} to {wh['max']})"
             # Compare to yesterday
             if prev_summary:
                 prev_rs = prev_summary.get("regions", {}).get(region_id, {})
@@ -482,7 +482,7 @@ def write_weekly_summary(daily_dir, weekly_dir, year, week_num):
     path = os.path.join(weekly_dir, f"{week_str}.md")
 
     lines = [
-        f"# Ocean Week — {week_str}",
+        f"# Ocean Week: {week_str}",
         f"*{n_days} days of data*",
         "",
     ]
@@ -515,7 +515,7 @@ def write_weekly_summary(daily_dir, weekly_dir, year, week_num):
                 if trend is not None and abs(trend) > 0:
                     word = _trend_word(key, trend)
                     if word != "steady":
-                        part += f" — {word}"
+                        part += f", {word}"
                 trends.append(part)
 
         if trends:
@@ -544,7 +544,7 @@ def write_monthly_summary(daily_dir, monthly_dir, year, month):
     month_name = calendar.month_name[month]
 
     lines = [
-        f"# Ocean Month — {month_name} {year}",
+        f"# Ocean Month: {month_name} {year}",
         f"*{n_days} days of data*",
         "",
     ]
@@ -566,7 +566,7 @@ def write_monthly_summary(daily_dir, monthly_dir, year, month):
                 part = f"{label} averaged {val['avg']}{unit}"
                 if val.get("min") is not None and val.get("max") is not None:
                     if val["min"] != val["max"]:
-                        part += f" (ranged {val['min']}–{val['max']}{unit})"
+                        part += f" (ranged {val['min']} to {val['max']}{unit})"
                 trend = val.get("trend")
                 if trend is not None and abs(trend) > 0:
                     word = _trend_word(key, trend)
@@ -597,7 +597,7 @@ def write_yearly_summary(daily_dir, yearly_dir, year):
     path = os.path.join(yearly_dir, f"{year}.md")
 
     lines = [
-        f"# Ocean Year — {year}",
+        f"# Ocean Year: {year}",
         f"*{n_days} days of data*",
         "",
     ]
@@ -618,7 +618,7 @@ def write_yearly_summary(daily_dir, yearly_dir, year):
                 part = f"{label}: {val['avg']}{unit} average"
                 if val.get("min") is not None and val.get("max") is not None:
                     if val["min"] != val["max"]:
-                        part += f" ({val['min']}–{val['max']}{unit})"
+                        part += f" ({val['min']} to {val['max']}{unit})"
                 parts.append(part)
 
         if parts:

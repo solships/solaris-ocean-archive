@@ -108,7 +108,7 @@ def _fetch_hemisphere(url, label):
         "extent_M_km2": round(latest_extent, 3),
         "date": latest_date,
         "climatology_M_km2": None,
-        "climatology_years": f"{CLIMATOLOGY_YEARS.start}-{CLIMATOLOGY_YEARS.stop - 1}",
+        "climatology_years": f"{CLIMATOLOGY_YEARS.start} to {CLIMATOLOGY_YEARS.stop - 1}",
         "anomaly_M_km2": None,
         "hemisphere": label.lower(),
     }
@@ -141,8 +141,8 @@ def describe_sea_ice(entry):
         if abs_a < 0.10:
             feel = f"near the {clim_years} mean"
         elif anomaly < 0:
-            feel = f"{abs_a:.2f} M km² below the {clim_years} mean — ice is retreating"
+            feel = f"{abs_a:.2f} M km² below the {clim_years} mean, ice is retreating"
         else:
-            feel = f"{abs_a:.2f} M km² above the {clim_years} mean — the ice is holding"
+            feel = f"{abs_a:.2f} M km² above the {clim_years} mean, the ice is holding"
         line += f" ({feel})"
     return line
