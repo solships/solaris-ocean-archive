@@ -1,61 +1,69 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-23 00:24 local / 2026-12-23 00:24 UTC*
+*Last fetched: 2026-12-23 06:03 local / 2026-12-23 06:03 UTC*
 
 ### Northeast Pacific
-waves 2.8m avg, 3.4m max, water 16.2°C, moderate wind (7 m/s)
+water 16.2°C, moderate wind (7 m/s)
 (1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 65 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point, North San Juan Channel, Orcasound Lab, Port Townsend in the last 24h
-*restless, mild, breathing, settled*
+Salish Sea hydrophones: 100 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Orcasound Lab in the last 24h
+*steady, mild, breathing, settled*
 
 ### Northwest Pacific
-waves 0.7m avg, 3.2m max, water 21.3°C, wind 4 m/s, pressure 1019 hPa (via 228 drifting and moored platforms, newest 6h ago)
+waves 0.6m avg, 3.2m max, water 21.5°C, wind 4 m/s, pressure 1019 hPa (via 222 drifting and moored platforms, newest 6h ago)
 *gentle, mild, seen at a distance*
 
 ### Tropical Pacific
-waves 2.5m avg, 2.9m max, water 24.5°C, moderate wind (6 m/s)
+waves 2.9m avg, 3.5m max, water 24.7°C, moderate wind (7 m/s)
 *restless, warm, breathing*
 
 ### Southeast Pacific
-water 22.5°C, wind 8 m/s, pressure 1017 hPa (via 77 drifting and moored platforms, newest 6h ago)
+water 22.5°C, wind 7 m/s, pressure 1016 hPa (via 76 drifting and moored platforms, newest 6h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
-waves 1.2m avg, 4.0m max, water 24.0°C, wind 7 m/s, pressure 1013 hPa (via 125 drifting and moored platforms, newest 5h ago)
+waves 1.2m avg, 4.5m max, water 23.9°C, wind 7 m/s, pressure 1013 hPa (via 131 drifting and moored platforms, newest 6h ago)
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 1.3m avg, 2.1m max, water 11.0°C, moderate wind (8 m/s)
-*steady, bracing, driven, settled*
+waves 0.6m, water 11.0°C, moderate wind (9 m/s)
+*calm, bracing, driven, settled*
 
 ### Tropical Atlantic
-waves 1.7m avg, 2.6m max, water 27.1°C, moderate wind (8 m/s)
-*steady, tropical, breathing, unsettled*
+water 27.0°C, moderate wind (9 m/s)
+*tropical, driven*
 
 ### South Atlantic
 moderate wind (7 m/s)
 *breathing*
 
 ### Indian Ocean
-waves 1.4m avg, 3.9m max, water 28.1°C, wind 5 m/s, pressure 1013 hPa (via 137 drifting and moored platforms, newest 6h ago)
-*moderate, warm, breathing, seen at a distance*
+waves 1.4m avg, 3.9m max, water 28.3°C, wind 5 m/s, pressure 1012 hPa (via 134 drifting and moored platforms, newest 6h ago)
+*moderate, warm, seen at a distance*
 
 ### Southern Ocean
-waves 1.8m avg, 2.1m max, water 11.6°C, wind 13 m/s, pressure 1006 hPa (via 157 drifting and moored platforms, newest 6h ago)
+waves 1.6m avg, 2.2m max, water 11.5°C, wind 14 m/s, pressure 1006 hPa (via 154 drifting and moored platforms, newest 6h ago)
 *active, cool, driven, seen at a distance*
 
 ### Arctic & Bering Sea
-waves 3.6m avg, 5.7m max, water 4.9°C, strong wind (10 m/s)
+water 5.0°C, strong wind (12 m/s)
 (1 further station reporting but stale, older than 6h)
-*turbulent, frigid, driven, storm-pressed*
+*cold, driven, storm-pressed*
 
 ### Mediterranean
-water 13.5°C, moderate wind (9 m/s)
-*bracing, driven, settled*
+water 13.5°C, moderate wind (7 m/s)
+*bracing, breathing, settled*
 
 ### Deep Pacific
-waves 2.3m, water 15.1°C, moderate wind (6 m/s)
+water 14.9°C, moderate wind (10 m/s)
 (1 further station reporting but stale, older than 6h)
-*restless, mild, driven*
+*mild, driven*
+
+### Reefs (thermal stress)
+- Belize Barrier Reef · Central: DHW 2.2 · BAA 1 · watch
+- Raja Ampat · Indonesia: DHW 1.4 · BAA 1 · watch
+- Chagos · Diego Garcia: DHW 0.0 · BAA 1 · watch
+- Palau · Rock Islands: BAA 1 · watch
+- Maldives · Ari Atoll: DHW 0.0 · BAA 0 · no stress
+- Red Sea · Gulf of Aqaba: DHW 0.0 · BAA 0 · no stress
 
 ---
 
