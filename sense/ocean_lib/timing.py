@@ -45,6 +45,16 @@ def save_state(state, path=None):
         json.dump(state, f, indent=2)
 
 
+def _grace(interval):
+    """How early a source may be considered due, in minutes.
+
+    Small and proportional: enough to absorb the jitter between a scheduled
+    beat and the clock, never enough to meaningfully shorten a cadence. A
+    daily source gains five minutes out of 1,440.
+    """
+    return min(5.0, interval * 0.1)
+
+
 def is_due(state, source, region_id):
     """Check if a source/region combination is due for refresh.
 
@@ -61,15 +71,28 @@ def is_due(state, source, region_id):
         if last_dt.tzinfo is None:
             last_dt = last_dt.replace(tzinfo=timezone.utc)
         elapsed = (datetime.now(timezone.utc) - last_dt).total_seconds() / 60
-        return elapsed >= interval
+        # A grace margin, because "every 30 minutes" has to survive being asked
+        # every 30 minutes. A run that arrives a few seconds early would
+        # otherwise find nothing due, skip the fetch, and publish a gap. With
+        # a strict comparison the listening loop fetched buoys on alternate
+        # beats only, which is how "11 stations here, no reading on hand"
+        # reached the published state at 06:30 on 2026-12-23.
+        return elapsed >= interval - _grace(interval)
     except (ValueError, TypeError):
         return True  # Bad timestamp, fetch anyway
 
 
-def mark_done(state, source, region_id):
-    """Mark a source/region as just fetched."""
+def mark_done(state, source, region_id, at=None):
+    """Mark a source/region as fetched.
+
+    `at` should be when the work for this run began, not when it finished.
+    Anchoring on completion makes every cadence drift forward by however long
+    the fetch took, so a thirty-minute source asked on a thirty-minute beat
+    slips a little further out of reach on every cycle until it is answering
+    only every other beat.
+    """
     key = f"{source}:{region_id}"
-    state[key] = datetime.now(timezone.utc).isoformat()
+    state[key] = (at or datetime.now(timezone.utc)).isoformat()
 
 
 def sources_due(state, region_id):

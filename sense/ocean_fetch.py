@@ -88,6 +88,10 @@ def fetch_region(region, timing_state, force=False):
 
     result = {"_name": region_name, "_id": region_id}
 
+    # Cadences are measured from when this run began, so a fetch taking a few
+    # minutes does not push the next one past the next beat.
+    run_started = datetime.now(timezone.utc)
+
     due = sources_due(timing_state, region_id) if not force else [
         "ndbc", "tides", "sst", "chlorophyll", "argo", "osmc"
     ]
@@ -105,7 +109,7 @@ def fetch_region(region, timing_state, force=False):
             log(f"  Fetching {len(buoys)} buoys...")
             result["buoys"] = fetch_buoys(buoys)
             save_buoys(region_id, result["buoys"])
-            mark_done(timing_state, "ndbc", region_id)
+            mark_done(timing_state, "ndbc", region_id, at=run_started)
         else:
             result["buoys"] = {}
     else:
@@ -120,7 +124,7 @@ def fetch_region(region, timing_state, force=False):
         if tide_stations:
             log(f"  Fetching {len(tide_stations)} tide stations...")
             result["tides"] = fetch_tide_stations(tide_stations)
-            mark_done(timing_state, "tides", region_id)
+            mark_done(timing_state, "tides", region_id, at=run_started)
         else:
             result["tides"] = {}
     else:
@@ -137,8 +141,8 @@ def fetch_region(region, timing_state, force=False):
         result["sst"] = erddap_data.get("sst")
         if "chlorophyll" in due:
             result["chlorophyll"] = erddap_data.get("chlorophyll")
-            mark_done(timing_state, "chlorophyll", region_id)
-        mark_done(timing_state, "sst", region_id)
+            mark_done(timing_state, "chlorophyll", region_id, at=run_started)
+        mark_done(timing_state, "sst", region_id, at=run_started)
     else:
         result["sst"] = None
         if "chlorophyll" in due and erddap_cfg:
@@ -146,7 +150,7 @@ def fetch_region(region, timing_state, force=False):
                 erddap_cfg, fetch_sst_flag=False, fetch_chl_flag=True
             )
             result["chlorophyll"] = erddap_data.get("chlorophyll")
-            mark_done(timing_state, "chlorophyll", region_id)
+            mark_done(timing_state, "chlorophyll", region_id, at=run_started)
         else:
             result["chlorophyll"] = None
 
@@ -155,7 +159,7 @@ def fetch_region(region, timing_state, force=False):
         argovis_cfg = get_argovis_config(region)
         if argovis_cfg:
             result["argo"] = fetch_profiles(argovis_cfg)
-            mark_done(timing_state, "argo", region_id)
+            mark_done(timing_state, "argo", region_id, at=run_started)
         else:
             result["argo"] = None
     else:
@@ -188,7 +192,7 @@ def fetch_region(region, timing_state, force=False):
             # Request failed. Fall back to the last good reading rather than
             # reporting empty water.
             result["osmc"] = load_osmc(region_id)
-        mark_done(timing_state, "osmc", region_id)
+        mark_done(timing_state, "osmc", region_id, at=run_started)
     elif ndbc_blind:
         # Not due, but this region has no other source. Reuse the stored
         # reading, re-aged from its observation time.
