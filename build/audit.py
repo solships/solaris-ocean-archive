@@ -176,6 +176,29 @@ def check_hydrophones():
           f"{len(live)}/{len(res)} streaming now"
           + (f" ({', '.join(live)})" if live else ""))
 
+    # A count alone cannot tell a few hydrophones going offline from the whole
+    # network stopping at once, and those want different responses. Nodes are
+    # independent machines on independent power in independent water, so if
+    # several share a last-segment time to the minute, the thing that stopped
+    # is upstream of all of them. On 2026-12-22 seven nodes stopped at 08:00
+    # UTC exactly, and the bare count read as ordinary quiet.
+    recent = [(n, age) for n, age in res if age is not None and age < 24 * 14]
+    if len(recent) >= 3:
+        buckets = {}
+        for n, age in recent:
+            stop = int((NOW.timestamp() - age * 3600) // 60)   # to the minute
+            buckets.setdefault(stop, []).append(n)
+        biggest = max(buckets.values(), key=len)
+        simultaneous = len(biggest) >= 3 and not live
+        when = min(age for n, age in recent if n in biggest)
+        check("hydrophone network", "warn", not simultaneous,
+              "nodes stopped at different times, which is ordinary attrition"
+              if not simultaneous else
+              f"{len(biggest)} nodes stopped within the same minute, "
+              f"{when:.0f}h ago. Independent machines do not fail together: "
+              f"the cause is upstream of the nodes, in the publishing "
+              f"pipeline or at Orcasound")
+
 
 # --- the record ------------------------------------------------------------
 
