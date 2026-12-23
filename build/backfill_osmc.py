@@ -105,8 +105,12 @@ def build_url(bbox, t_start, t_end):
     parm = "~%22(" + "%7C".join(PARAMETERS) + ")%22"
     return (
         f"{BASE}?PLATFORM_CODE,parameter,OBSERVATION_VALUE,time"
+        # Half-open: >= start, < end. With <= on the upper bound each window
+        # re-fetched its boundary instant and a month's second window reached
+        # one instant into the next month, so the archive grew first-of-month
+        # days built from a handful of observations instead of a full day.
         f"&time%3E={t_start}"
-        f"&time%3C={t_end}"
+        f"&time%3C{t_end}"
         f"&latitude%3E={lat0}&latitude%3C={lat1}"
         f"&longitude%3E={lon0}&longitude%3C={lon1}"
         f"&parameter={parm}"
@@ -121,9 +125,10 @@ def pct(sorted_vals, q):
 
 
 def _windows(y, m):
-    """Half-month windows. One request per calendar month arrived truncated
-    under concurrency for the larger regions, so the unit of transfer is
-    smaller than the unit of work."""
+    """Half-month windows, half-open. One request per calendar month arrived
+    truncated under concurrency for the larger regions, so the unit of
+    transfer is smaller than the unit of work. The two windows meet at the
+    16th and neither includes the first instant of the next month."""
     y1, m1 = (y + (m // 12), (m % 12) + 1)
     return [
         (f"{y}-{m:02d}-01T00:00:00Z", f"{y}-{m:02d}-16T00:00:00Z"),
@@ -132,7 +137,22 @@ def _windows(y, m):
 
 
 def _get(url, retries=4):
-    """Fetch one window, retrying truncated reads and timeouts."""
+    """Fetch one window. Returns the body, or None when ERDDAP has PROVED the
+    window holds nothing.
+
+    A 404 is not by itself evidence of absence. ERDDAP answers 404 both for a
+    query that genuinely matched no rows and for a query it is refusing, and
+    the two were once treated as the same thing here. On 2026-12-16, between
+    15:39 and 15:47 UTC, it refused for eight minutes. This script recorded 402
+    region-months as successfully built and empty, four whole regions among
+    them, and the resume logic then skipped them forever. The Southern Ocean
+    and the Indian Ocean held not one number for nine years of record, and the
+    build log said ok.
+
+    Only the body's "nRows = 0" is proof. Everything else is a failure: retry
+    it, then raise, so a month is never marked done on an assumption.
+    """
+    last = None
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(
@@ -140,18 +160,26 @@ def _get(url, retries=4):
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code == 404:
-                return b""              # genuinely no data in this window
-            if attempt == retries - 1:
-                raise
-        except Exception:
-            if attempt == retries - 1:
-                raise
-        time.sleep(10 * (attempt + 1))
-    return b""
+                body = e.read().decode("utf-8", "replace")
+                if "nRows = 0" in body:
+                    return None                     # proven empty
+                last = f"HTTP 404 without nRows=0: {body.strip()[:200]}"
+            else:
+                last = f"HTTP {e.code}"
+        except Exception as e:
+            last = f"{type(e).__name__}: {e}"
+        if attempt < retries - 1:
+            time.sleep(10 * (attempt + 1))
+    raise RuntimeError(last or "fetch failed")
 
 
 def fetch_month(region_id, bbox, y, m, retries=4):
-    """Returns (rows, n_obs, n_rejected, seconds) or raises."""
+    """Returns (rows, n_obs, n_rejected, seconds, status) or raises.
+
+    status is "ok" when the month holds data and "empty" when every window in
+    it came back proven empty. A refusal does not return; it raises, so the
+    caller cannot mistake it for an answer.
+    """
     t0 = time.time()
     raw = b""
     for t_start, t_end in _windows(y, m):
@@ -164,7 +192,7 @@ def fetch_month(region_id, bbox, y, m, retries=4):
             chunk = chunk[nl + 1:] if nl != -1 else b""
         raw += chunk
     if not raw.strip():
-        return [], 0, 0, time.time() - t0
+        return [], 0, 0, time.time() - t0, "empty"
 
     # ERDDAP CSV: line 0 column names, line 1 units, then data. Roughly half
     # the bytes of the JSON encoding for the same query.
@@ -175,7 +203,7 @@ def fetch_month(region_id, bbox, y, m, retries=4):
         header = next(reader)
         next(reader)  # units row
     except StopIteration:
-        return [], 0, 0, time.time() - t0
+        return [], 0, 0, time.time() - t0, "empty"
     ci = {c: header.index(c) for c in header}
 
     vals = defaultdict(list)
@@ -218,7 +246,8 @@ def fetch_month(region_id, bbox, y, m, retries=4):
             rejected.get((day, p), 0),
             "osmc", "archive_backfill", built,
         ))
-    return rows, n_obs, sum(rejected.values()), time.time() - t0
+    return (rows, n_obs, sum(rejected.values()), time.time() - t0,
+            "ok" if rows else "empty")
 
 
 def main():
@@ -249,8 +278,12 @@ def main():
         )
     db.commit()
 
+    # A month counts as done only when it was answered: rows written, or
+    # emptiness proven. Anything else is retried. Status 'ok' with zero rows
+    # is the old ambiguous marker and is deliberately NOT treated as done.
     done = {(a, b, c) for a, b, c in db.execute(
-        "SELECT region_id, year, month FROM build_log WHERE status='ok'")}
+        "SELECT region_id, year, month FROM build_log "
+        "WHERE status = 'empty' OR (status = 'ok' AND rows > 0)")}
 
     jobs = []
     now = datetime.now(timezone.utc)
@@ -272,7 +305,7 @@ def main():
     print(f"{total_outstanding} region-months outstanding ({len(done)} already done); "
           f"attempting {len(jobs)} this run with {args.workers} workers", flush=True)
     t_start = time.time()
-    ok = failed = total_rows = 0
+    ok = empty = failed = total_rows = 0
 
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         futs = {ex.submit(fetch_month, rid, bb, y, m): (rid, y, m)
@@ -280,14 +313,17 @@ def main():
         for i, fut in enumerate(as_completed(futs), 1):
             rid, y, m = futs[fut]
             try:
-                rows, n_obs, rej, secs = fut.result()
+                rows, n_obs, rej, secs, status = fut.result()
                 db.executemany(
                     "INSERT OR REPLACE INTO daily_region VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
                 db.execute("INSERT OR REPLACE INTO build_log VALUES (?,?,?,?,?,?,?,?,?)",
-                           (rid, y, m, "ok", len(rows), n_obs, rej, round(secs, 1),
+                           (rid, y, m, status, len(rows), n_obs, rej, round(secs, 1),
                             datetime.now(timezone.utc).isoformat()))
                 db.commit()
-                ok += 1
+                if status == "empty":
+                    empty += 1
+                else:
+                    ok += 1
                 total_rows += len(rows)
             except Exception as e:
                 db.execute("INSERT OR REPLACE INTO build_log VALUES (?,?,?,?,?,?,?,?,?)",
@@ -306,10 +342,11 @@ def main():
                 el = time.time() - t_start
                 rate = i / el if el else 0
                 eta = (len(futs) - i) / rate / 60 if rate else 0
-                print(f"  [{i}/{len(futs)}] ok={ok} failed={failed} rows={total_rows:,} "
-                      f"elapsed={el/60:.0f}m eta={eta:.0f}m", flush=True)
+                print(f"  [{i}/{len(futs)}] ok={ok} empty={empty} failed={failed} "
+                      f"rows={total_rows:,} elapsed={el/60:.0f}m eta={eta:.0f}m", flush=True)
 
-    print(f"\ndone: {ok} ok, {failed} failed, {total_rows:,} daily rows", flush=True)
+    print(f"\ndone: {ok} with data, {empty} proven empty, {failed} failed, "
+          f"{total_rows:,} daily rows", flush=True)
     n = db.execute("SELECT COUNT(*) FROM daily_region").fetchone()[0]
     span = db.execute("SELECT MIN(day), MAX(day) FROM daily_region").fetchone()
     print(f"database: {n:,} rows, {span[0]} to {span[1]}", flush=True)

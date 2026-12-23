@@ -186,10 +186,37 @@ def check_archive():
     stale_days = (NOW.date() - datetime.strptime(ice[1], "%Y-%m-%d").date()).days if ice[1] else 999
     check("sea ice record current", "warn", stale_days <= 5,
           f"{ice[0]:,} rows, latest {ice[1]} ({stale_days}d old)")
-    done = db.execute("SELECT COUNT(*) FROM build_log WHERE status='ok'").fetchone()[0]
-    failed = db.execute("SELECT COUNT(*) FROM build_log WHERE status!='ok'").fetchone()[0]
-    check("backfill progress", "warn", failed == 0,
-          f"{done} region-months built, {failed} failed")
+    # "Built" used to mean "the request returned", which counted a refusal as
+    # an empty month. Count only months that actually hold rows, report proven
+    # emptiness separately, and treat the old ambiguous marker (status ok with
+    # zero rows) as outstanding work rather than progress.
+    built = db.execute(
+        "SELECT COUNT(*) FROM build_log WHERE status='ok' AND rows > 0").fetchone()[0]
+    proven_empty = db.execute(
+        "SELECT COUNT(*) FROM build_log WHERE status='empty'").fetchone()[0]
+    unverified = db.execute(
+        "SELECT COUNT(*) FROM build_log WHERE status='ok' AND rows = 0").fetchone()[0]
+    failed = db.execute(
+        "SELECT COUNT(*) FROM build_log WHERE status NOT IN ('ok','empty')").fetchone()[0]
+    check("backfill progress", "warn", failed == 0 and unverified == 0,
+          f"{built} region-months hold data, {proven_empty} proven empty, "
+          f"{unverified} recorded empty without proof, {failed} failed")
+
+    # A whole region with no history at all is the failure that hides inside a
+    # green total. Name the regions, not just the count.
+    blank = [r for (r,) in db.execute(
+        "SELECT region_id FROM build_log GROUP BY region_id "
+        "HAVING SUM(rows) = 0 ORDER BY region_id")]
+    check("every region has a record", "critical", not blank,
+          "all regions hold rows" if not blank
+          else f"{len(blank)} regions hold no rows at all: {', '.join(blank)}")
+
+    thin = [f"{r} ({n} of {t})" for r, n, t in db.execute(
+        "SELECT region_id, SUM(rows = 0), COUNT(*) FROM build_log "
+        "GROUP BY region_id HAVING SUM(rows = 0) > 0 AND SUM(rows) > 0 "
+        "ORDER BY SUM(rows = 0) DESC")]
+    check("region coverage", "warn", not thin,
+          "no gaps" if not thin else "months with no rows: " + "; ".join(thin))
 
 
 def check_live_state():
