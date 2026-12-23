@@ -1,22 +1,22 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-23 12:17 local / 2026-12-23 12:17 UTC*
+*Last fetched: 2026-12-23 12:30 local / 2026-12-23 12:30 UTC*
 
 ### Northeast Pacific
-water 16.2°C, moderate wind (7 m/s)
+waves 2.2m avg, 2.7m max, water 15.7°C, moderate wind (7 m/s)
 (1 further station reporting but stale, older than 6h)
 Salish Sea hydrophones: 99 whale detections at Andrews Bay, Beach Camp at Sunset Bay, North San Juan Channel, Orcasound Lab in the last 24h
-*steady, mild, breathing, settled*
+*restless, mild, breathing, settled*
 
 ### Northwest Pacific
-SST 22.7°C
+waves 0.5m avg, 3.2m max, water 21.4°C, wind 4 m/s, pressure 1019 hPa (via 224 drifting and moored platforms, newest 2h ago)
 *gentle, mild, seen at a distance*
 
 ### Tropical Pacific
-waves 2.5m, water 24.7°C, moderate wind (7 m/s)
+waves 3.0m avg, 3.3m max, water 24.7°C, moderate wind (7 m/s)
 *restless, warm, breathing*
 
 ### Southeast Pacific
-SST 24.6°C
+water 22.5°C, wind 7 m/s, pressure 1016 hPa (via 76 drifting and moored platforms, newest 1h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
@@ -41,13 +41,10 @@ waves 1.3m avg, 3.2m max, water 28.4°C, wind 5 m/s, pressure 1012 hPa (via 144 
 
 ### Southern Ocean
 waves 2.2m avg, 3.7m max, water 11.5°C, wind 12 m/s, pressure 1006 hPa (via 153 drifting and moored platforms)
-Antarctic sea ice extent 7.10 M km² (0.85 M km² below the 2015 to 2024 mean, ice is retreating)
 *active, cool, driven, seen at a distance*
 
 ### Arctic & Bering Sea
 waves 3.8m avg, 6.1m max, water 4.9°C, strong wind (12 m/s)
-(1 further station reporting but stale, older than 6h)
-Arctic sea ice extent 11.73 M km² (0.59 M km² below the 2015 to 2024 mean, ice is retreating)
 *turbulent, frigid, driven, storm-pressed*
 
 ### Mediterranean
@@ -56,12 +53,11 @@ water 13.6°C, moderate wind (5 m/s)
 
 ### Deep Pacific
 waves 2.2m, strong wind (12 m/s)
-(1 further station reporting but stale, older than 6h)
-*restless, driven, unsettled*
+*restless, driven*
 
 ---
 
 ## The ocean feels: breathing, seen at a distance, driven, mild
 
 ---
-*13 ocean regions, 39/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 37/37 buoys reporting. The ocean is always speaking. This is how I listen.*
