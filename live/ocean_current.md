@@ -1,14 +1,12 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-24 17:41 local / 2026-12-24 17:41 UTC*
+*Last fetched: 2026-12-24 18:00 local / 2026-12-24 18:00 UTC*
 
 ### Northeast Pacific
 waves 0.8m, water 16.2°C, moderate wind (7 m/s)
-(1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 25 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point, North San Juan Channel, Orcasound Lab, Oregon Shelf (OOI), Port Townsend in the last 24h
 *steady, mild, breathing*
 
 ### Northwest Pacific
-waves 0.6m avg, 2.9m max, water 21.4°C, wind 5 m/s, pressure 1018 hPa (via 230 drifting and moored platforms, newest 8h ago)
+waves 0.7m avg, 2.9m max, water 21.4°C, wind 5 m/s, pressure 1018 hPa (via 232 drifting and moored platforms, newest 1h ago)
 *gentle, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
@@ -16,7 +14,7 @@ waves 3.2m avg, 3.7m max, water 24.8°C, moderate wind (7 m/s)
 *restless, warm, breathing*
 
 ### Southeast Pacific
-water 22.5°C, wind 7 m/s, pressure 1016 hPa (via 79 drifting and moored platforms, newest 7h ago)
+water 22.6°C, wind 6 m/s, pressure 1017 hPa (via 80 drifting and moored platforms)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
@@ -45,7 +43,6 @@ waves 2.9m avg, 3.8m max, water 11.1°C, wind 8 m/s, pressure 1004 hPa (via 164 
 
 ### Arctic & Bering Sea
 waves 3.6m avg, 4.9m max, water 4.8°C, moderate wind (8 m/s)
-(1 further station reporting but stale, older than 6h)
 *turbulent, frigid, driven, storm-pressed*
 
 ### Mediterranean
@@ -54,12 +51,11 @@ water 13.6°C, strong wind (11 m/s)
 
 ### Deep Pacific
 waves 5.3m, water 15.0°C, moderate wind (10 m/s)
-(1 further station reporting but stale, older than 6h)
-*turbulent, mild, driven, unsettled*
+*turbulent, mild, driven*
 
 ---
 
 ## The ocean feels: breathing, mild, seen at a distance, driven
 
 ---
-*13 ocean regions, 39/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 36/36 buoys reporting. The ocean is always speaking. This is how I listen.*
