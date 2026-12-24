@@ -1,8 +1,8 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-24 22:30 local / 2026-12-24 22:30 UTC*
+*Last fetched: 2026-12-24 23:00 local / 2026-12-24 23:00 UTC*
 
 ### Northeast Pacific
-waves 0.8m, water 16.4°C, moderate wind (7 m/s)
+water 16.4°C, moderate wind (7 m/s)
 (1 further station reporting but stale, older than 6h)
 Salish Sea hydrophones: 54 whale detections at Andrews Bay, Bush Point, Oregon Shelf (OOI), Port Townsend in the last 24h
 *steady, mild, breathing*
@@ -16,7 +16,7 @@ water 24.8°C, moderate wind (6 m/s)
 *warm, breathing*
 
 ### Southeast Pacific
-water 22.6°C, wind 6 m/s, pressure 1017 hPa (via 80 drifting and moored platforms, newest 5h ago)
+water 22.6°C, wind 6 m/s, pressure 1017 hPa (via 80 drifting and moored platforms, newest 6h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
@@ -24,11 +24,11 @@ waves 1.3m avg, 5.1m max, water 23.3°C, wind 7 m/s, pressure 1011 hPa (via 112 
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 5.4m, water 11.1°C, strong wind (13 m/s)
+waves 4.8m avg, 5.4m max, water 11.1°C, strong wind (13 m/s)
 *turbulent, bracing, driven*
 
 ### Tropical Atlantic
-waves 3.1m avg, 3.4m max, water 26.8°C, moderate wind (10 m/s)
+waves 3.1m avg, 3.3m max, water 26.8°C, strong wind (10 m/s)
 *restless, tropical, driven*
 
 ### South Atlantic
@@ -44,18 +44,18 @@ waves 2.6m avg, 3.8m max, water 11.0°C, wind 9 m/s, pressure 1004 hPa (via 167 
 *powerful, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
-water 4.7°C, moderate wind (9 m/s)
+water 4.8°C, moderate wind (10 m/s)
 (1 further station reporting but stale, older than 6h)
 *frigid, driven, storm-pressed*
 
 ### Mediterranean
-water 13.7°C, strong wind (10 m/s)
+water 13.6°C, moderate wind (10 m/s)
 *bracing, driven, settled*
 
 ### Deep Pacific
-water 15.0°C, moderate wind (7 m/s)
+waves 4.8m, water 15.0°C, moderate wind (7 m/s)
 (1 further station reporting but stale, older than 6h)
-*mild, driven, unsettled*
+*turbulent, mild, driven, unsettled*
 
 ---
 
