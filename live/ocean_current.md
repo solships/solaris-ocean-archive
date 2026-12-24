@@ -1,5 +1,5 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-24 11:00 local / 2026-12-24 11:00 UTC*
+*Last fetched: 2026-12-24 11:30 local / 2026-12-24 11:30 UTC*
 
 ### Northeast Pacific
 water 16.3°C, moderate wind (9 m/s)
@@ -20,12 +20,12 @@ water 22.5°C, wind 7 m/s, pressure 1016 hPa (via 81 drifting and moored platfor
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
-waves 1.3m avg, 4.4m max, water 23.5°C, wind 7 m/s, pressure 1012 hPa (via 125 drifting and moored platforms, newest 5h ago)
+waves 1.3m avg, 4.4m max, water 23.5°C, wind 7 m/s, pressure 1012 hPa (via 125 drifting and moored platforms, newest 6h ago)
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 3.3m, water 11.0°C, strong wind (11 m/s)
-*restless, bracing, driven*
+waves 3.6m, water 11.0°C, strong wind (11 m/s)
+*turbulent, bracing, driven*
 
 ### Tropical Atlantic
 water 26.5°C, moderate wind (9 m/s)
@@ -36,11 +36,11 @@ moderate wind (6 m/s)
 *breathing*
 
 ### Indian Ocean
-waves 1.4m avg, 3.2m max, water 28.1°C, wind 7 m/s, pressure 1011 hPa (via 145 drifting and moored platforms, newest 6h ago)
+waves 1.4m avg, 3.2m max, water 28.1°C, wind 7 m/s, pressure 1011 hPa (via 145 drifting and moored platforms, newest 7h ago)
 *moderate, warm, breathing, seen at a distance*
 
 ### Southern Ocean
-waves 3.1m avg, 3.8m max, water 11.1°C, wind 8 m/s, pressure 1005 hPa (via 152 drifting and moored platforms, newest 5h ago)
+waves 3.1m avg, 3.8m max, water 11.1°C, wind 8 m/s, pressure 1005 hPa (via 152 drifting and moored platforms, newest 6h ago)
 *powerful, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
@@ -53,9 +53,9 @@ water 13.6°C, moderate wind (9 m/s)
 *bracing, driven, settled*
 
 ### Deep Pacific
-water 15.0°C, moderate wind (8 m/s)
+waves 5.7m, water 15.0°C, moderate wind (6 m/s)
 (1 further station reporting but stale, older than 6h)
-*mild, driven, unsettled*
+*turbulent, mild, driven, unsettled*
 
 ---
 
