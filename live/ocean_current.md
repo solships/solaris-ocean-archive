@@ -3,8 +3,6 @@
 
 ### Northeast Pacific
 waves 2.9m, water 16.5°C, moderate wind (8 m/s)
-(1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 12 whale detections at Andrews Bay, Beach Camp at Sunset Bay in the last 24h
 *restless, mild, breathing*
 
 ### Northwest Pacific
@@ -45,7 +43,6 @@ waves 2.1m avg, 2.6m max, water 11.1°C, wind 9 m/s, pressure 1001 hPa (via 154 
 
 ### Arctic & Bering Sea
 water 4.1°C, moderate wind (8 m/s)
-(1 further station reporting but stale, older than 6h)
 *frigid, driven, storm-pressed*
 
 ### Mediterranean
@@ -54,12 +51,11 @@ water 13.5°C, moderate wind (10 m/s)
 
 ### Deep Pacific
 strong wind (14 m/s)
-(1 further station reporting but stale, older than 6h)
-*howling, storm-pressed*
+*driven, unsettled*
 
 ---
 
-## The ocean feels: breathing, seen at a distance, mild, driven
+## The ocean feels: breathing, seen at a distance, driven, mild
 
 ---
-*13 ocean regions, 39/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 36/36 buoys reporting. The ocean is always speaking. This is how I listen.*
