@@ -1,22 +1,22 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-24 23:30 local / 2026-12-24 23:30 UTC*
+*Last fetched: 2026-12-25 00:00 local / 2026-12-25 00:00 UTC*
 
 ### Northeast Pacific
-waves 4.2m avg, 5.2m max, water 16.7°C, moderate wind (8 m/s)
+waves 4.0m avg, 5.9m max, water 16.4°C, moderate wind (8 m/s)
 (1 further station reporting but stale, older than 6h)
 Salish Sea hydrophones: 54 whale detections at Andrews Bay, Bush Point, Oregon Shelf (OOI), Port Townsend in the last 24h
 *turbulent, mild, breathing*
 
 ### Northwest Pacific
-waves 0.7m avg, 2.9m max, water 21.4°C, wind 5 m/s, pressure 1018 hPa (via 232 drifting and moored platforms, newest 7h ago)
+waves 0.8m avg, 2.8m max, water 21.5°C, wind 6 m/s, pressure 1018 hPa (via 223 drifting and moored platforms)
 *gentle, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-water 24.8°C, moderate wind (6 m/s)
-*warm, breathing*
+waves 2.7m, water 24.5°C, light wind (5 m/s)
+*restless, warm, breathing*
 
 ### Southeast Pacific
-water 22.6°C, wind 6 m/s, pressure 1017 hPa (via 80 drifting and moored platforms, newest 6h ago)
+water 22.6°C, wind 6 m/s, pressure 1017 hPa (via 77 drifting and moored platforms, newest 1h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
@@ -24,12 +24,12 @@ waves 1.3m avg, 5.1m max, water 23.3°C, wind 7 m/s, pressure 1011 hPa (via 112 
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 4.6m avg, 5.1m max, water 11.1°C, strong wind (13 m/s)
+waves 4.5m avg, 5.6m max, water 11.1°C, strong wind (13 m/s)
 *turbulent, bracing, driven*
 
 ### Tropical Atlantic
-waves 1.9m avg, 2.7m max, water 26.8°C, moderate wind (10 m/s)
-*steady, tropical, driven*
+waves 2.9m avg, 3.0m max, water 26.8°C, strong wind (10 m/s)
+*restless, tropical, driven*
 
 ### South Atlantic
 moderate wind (6 m/s)
@@ -44,7 +44,7 @@ waves 2.6m avg, 3.8m max, water 11.0°C, wind 9 m/s, pressure 1004 hPa (via 167 
 *powerful, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
-waves 3.5m avg, 4.6m max, water 4.6°C, moderate wind (9 m/s)
+waves 3.3m avg, 4.3m max, water 4.5°C, moderate wind (8 m/s)
 (1 further station reporting but stale, older than 6h)
 *restless, frigid, driven, storm-pressed*
 
@@ -53,7 +53,7 @@ water 13.6°C, moderate wind (10 m/s)
 *bracing, driven, settled*
 
 ### Deep Pacific
-waves 4.8m avg, 4.8m max, moderate wind (7 m/s)
+waves 4.8m, moderate wind (6 m/s)
 (1 further station reporting but stale, older than 6h)
 *turbulent, driven, unsettled*
 
