@@ -1,18 +1,18 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-26 01:30 local / 2026-12-26 01:30 UTC*
+*Last fetched: 2026-12-26 02:00 local / 2026-12-26 02:00 UTC*
 
 ### Northeast Pacific
-waves 3.4m avg, 3.4m max, water 16.6°C, moderate wind (9 m/s)
+water 16.6°C, moderate wind (9 m/s)
 (1 further station reporting but stale, older than 6h)
 Salish Sea hydrophones: 13 whale detections at Andrews Bay, Beach Camp at Sunset Bay in the last 24h
-*restless, mild, driven*
+*steady, mild, driven*
 
 ### Northwest Pacific
 waves 2.2m avg, 6.4m max, water 21.5°C, wind 10 m/s, pressure 1015 hPa (via 229 drifting and moored platforms, newest 2h ago)
 *active, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-waves 3.2m avg, 3.3m max, water 24.7°C, moderate wind (8 m/s)
+waves 3.0m, water 24.6°C, moderate wind (9 m/s)
 *restless, warm, driven*
 
 ### Southeast Pacific
@@ -24,11 +24,11 @@ waves 1.4m avg, 6.3m max, water 23.3°C, wind 6 m/s, pressure 1012 hPa (via 115 
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 3.3m, water 11.2°C, strong wind (13 m/s)
+waves 3.3m, water 11.2°C, strong wind (12 m/s)
 *restless, bracing, driven*
 
 ### Tropical Atlantic
-water 26.6°C, moderate wind (8 m/s)
+water 26.6°C, moderate wind (7 m/s)
 *tropical, breathing*
 
 ### South Atlantic
@@ -44,22 +44,22 @@ waves 2.0m avg, 2.3m max, water 11.1°C, wind 9 m/s, pressure 1001 hPa (via 153 
 *active, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
-water 4.3°C, moderate wind (8 m/s)
+water 4.7°C, moderate wind (9 m/s)
 (1 further station reporting but stale, older than 6h)
-*frigid, breathing, storm-pressed*
+*frigid, driven, storm-pressed*
 
 ### Mediterranean
 water 13.5°C, moderate wind (10 m/s)
 *bracing, driven, settled*
 
 ### Deep Pacific
-water 15.1°C, heavy wind (16 m/s)
+waves 5.3m, water 15.1°C, heavy wind (16 m/s)
 (1 further station reporting but stale, older than 6h)
-*mild, howling, storm-pressed*
+*turbulent, mild, howling, storm-pressed*
 
 ---
 
-## The ocean feels: breathing, mild, seen at a distance, driven
+## The ocean feels: breathing, mild, driven, seen at a distance
 
 ---
 *13 ocean regions, 39/39 buoys reporting. The ocean is always speaking. This is how I listen.*
