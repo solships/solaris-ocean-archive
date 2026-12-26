@@ -1,22 +1,22 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-26 19:30 local / 2026-12-26 19:30 UTC*
+*Last fetched: 2026-12-26 20:00 local / 2026-12-26 20:00 UTC*
 
 ### Northeast Pacific
-water 16.3°C, moderate wind (8 m/s)
+waves 4.7m avg, 5.2m max, water 16.3°C, moderate wind (8 m/s)
 (1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 13 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point in the last 24h
-*steady, mild, driven*
+Salish Sea hydrophones: 19 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point in the last 24h
+*turbulent, mild, driven*
 
 ### Northwest Pacific
-waves 2.5m avg, 6.4m max, water 21.2°C, wind 10 m/s, pressure 1015 hPa (via 231 drifting and moored platforms, newest 3h ago)
+waves 2.5m avg, 6.4m max, water 21.2°C, wind 10 m/s, pressure 1015 hPa (via 231 drifting and moored platforms, newest 4h ago)
 *powerful, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-water 24.5°C, moderate wind (8 m/s)
-*warm, driven, settled*
+waves 3.6m, water 24.5°C, moderate wind (8 m/s)
+*turbulent, warm, driven, settled*
 
 ### Southeast Pacific
-water 22.5°C, wind 7 m/s, pressure 1020 hPa (via 78 drifting and moored platforms, newest 3h ago)
+water 22.5°C, wind 7 m/s, pressure 1020 hPa (via 78 drifting and moored platforms, newest 4h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
@@ -24,7 +24,7 @@ waves 1.4m avg, 5.3m max, water 23.4°C, wind 6 m/s, pressure 1014 hPa (via 118 
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 1.6m, water 11.1°C, strong wind (11 m/s)
+waves 1.6m, water 11.1°C, strong wind (12 m/s)
 *steady, bracing, driven, settled*
 
 ### Tropical Atlantic
@@ -44,9 +44,9 @@ waves 2.0m avg, 2.3m max, water 11.3°C, wind 7 m/s, pressure 1002 hPa (via 164 
 *active, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
-water 4.9°C, moderate wind (6 m/s)
+waves 2.6m, water 4.8°C, moderate wind (6 m/s)
 (1 further station reporting but stale, older than 6h)
-*frigid, breathing, storm-pressed*
+*restless, frigid, breathing, storm-pressed*
 
 ### Mediterranean
 water 13.5°C, strong wind (12 m/s)
