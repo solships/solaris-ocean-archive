@@ -1,11 +1,11 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-26 06:30 local / 2026-12-26 06:30 UTC*
+*Last fetched: 2026-12-26 07:00 local / 2026-12-26 07:00 UTC*
 
 ### Northeast Pacific
-waves 3.2m avg, 4.3m max, water 16.8°C, strong wind (10 m/s)
+water 15.6°C, strong wind (11 m/s)
 (1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 14 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point in the last 24h
-*restless, mild, driven*
+Salish Sea hydrophones: 12 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point in the last 24h
+*steady, mild, driven*
 
 ### Northwest Pacific
 waves 2.5m avg, 6.4m max, water 21.4°C, wind 11 m/s, pressure 1015 hPa (via 228 drifting and moored platforms, newest 7h ago)
@@ -24,15 +24,15 @@ waves 1.4m avg, 6.3m max, water 23.3°C, wind 7 m/s, pressure 1013 hPa (via 116 
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 3.7m avg, 6.0m max, water 11.1°C, strong wind (13 m/s)
-*turbulent, bracing, driven*
+waves 2.5m, water 11.1°C, strong wind (13 m/s)
+*restless, bracing, driven*
 
 ### Tropical Atlantic
-waves 1.8m avg, 4.6m max, water 25.8°C, moderate wind (7 m/s)
-*steady, warm, breathing*
+water 26.5°C, moderate wind (8 m/s)
+*tropical, breathing*
 
 ### South Atlantic
-moderate wind (5 m/s)
+1 of 1 stations reporting, all stale (older than 6h)
 *breathing*
 
 ### Indian Ocean
@@ -44,7 +44,7 @@ waves 2.0m avg, 2.3m max, water 11.2°C, wind 8 m/s, pressure 1001 hPa (via 154 
 *active, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
-waves 2.1m avg, 3.2m max, water 4.6°C, moderate wind (8 m/s)
+waves 2.1m avg, 3.4m max, water 4.6°C, moderate wind (8 m/s)
 (1 further station reporting but stale, older than 6h)
 *restless, frigid, driven, storm-pressed*
 
@@ -53,7 +53,7 @@ water 13.5°C, strong wind (11 m/s)
 *bracing, driven, settled*
 
 ### Deep Pacific
-waves 5.3m avg, 6.0m max, water 15.1°C, strong wind (14 m/s)
+waves 6.3m, water 15.0°C, strong wind (13 m/s)
 (1 further station reporting but stale, older than 6h)
 *turbulent, mild, howling, storm-pressed*
 
