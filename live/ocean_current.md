@@ -1,10 +1,8 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-26 09:30 local / 2026-12-26 09:30 UTC*
+*Last fetched: 2026-12-26 09:46 local / 2026-12-26 09:46 UTC*
 
 ### Northeast Pacific
 waves 3.1m avg, 4.4m max, water 16.4°C, strong wind (11 m/s)
-(1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 12 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point in the last 24h
 *restless, mild, driven*
 
 ### Northwest Pacific
@@ -45,7 +43,6 @@ waves 2.0m avg, 2.3m max, water 11.2°C, wind 8 m/s, pressure 1001 hPa (via 154 
 
 ### Arctic & Bering Sea
 waves 2.3m, water 4.6°C, moderate wind (8 m/s)
-(1 further station reporting but stale, older than 6h)
 *restless, frigid, breathing, storm-pressed*
 
 ### Mediterranean
@@ -54,12 +51,11 @@ water 13.5°C, strong wind (12 m/s)
 
 ### Deep Pacific
 waves 6.7m, water 15.0°C, strong wind (14 m/s)
-(1 further station reporting but stale, older than 6h)
-*turbulent, mild, howling, storm-pressed*
+*turbulent, mild, driven, unsettled*
 
 ---
 
-## The ocean feels: breathing, mild, seen at a distance, driven
+## The ocean feels: breathing, mild, driven, seen at a distance
 
 ---
-*13 ocean regions, 39/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 36/36 buoys reporting. The ocean is always speaking. This is how I listen.*
