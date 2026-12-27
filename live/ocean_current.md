@@ -1,10 +1,10 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-27 02:30 local / 2026-12-27 02:30 UTC*
+*Last fetched: 2026-12-27 02:57 local / 2026-12-27 02:57 UTC*
 
 ### Northeast Pacific
-waves 3.6m, water 16.4°C, moderate wind (8 m/s)
+waves 3.5m avg, 6.0m max, water 16.4°C, moderate wind (7 m/s)
 (1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 22 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point in the last 24h
+Salish Sea hydrophones: 23 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point in the last 24h
 *restless, mild, breathing*
 
 ### Northwest Pacific
@@ -12,8 +12,8 @@ waves 2.3m avg, 5.5m max, water 21.2°C, wind 9 m/s, pressure 1015 hPa (via 228 
 *active, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-waves 3.8m, water 24.6°C, moderate wind (9 m/s)
-*turbulent, warm, driven*
+waves 3.4m, water 24.6°C, moderate wind (9 m/s)
+*restless, warm, driven*
 
 ### Southeast Pacific
 water 22.5°C, wind 7 m/s, pressure 1019 hPa (via 75 drifting and moored platforms, newest 4h ago)
@@ -24,11 +24,11 @@ waves 1.3m avg, 4.6m max, water 23.4°C, wind 5 m/s, pressure 1014 hPa (via 117 
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 2.3m avg, 2.6m max, water 11.1°C, strong wind (11 m/s)
+waves 2.1m avg, 2.6m max, water 11.1°C, strong wind (11 m/s)
 *restless, bracing, driven, settled*
 
 ### Tropical Atlantic
-waves 1.2m, water 26.3°C, moderate wind (6 m/s)
+waves 1.1m, water 26.3°C, moderate wind (6 m/s)
 *steady, tropical, breathing*
 
 ### South Atlantic
@@ -49,11 +49,11 @@ water 4.8°C, moderate wind (8 m/s)
 *frigid, driven, storm-pressed*
 
 ### Mediterranean
-water 13.5°C, strong wind (12 m/s)
+water 13.5°C, strong wind (13 m/s)
 *bracing, driven, settled*
 
 ### Deep Pacific
-water 15.0°C, moderate wind (10 m/s)
+water 15.0°C, moderate wind (9 m/s)
 (1 further station reporting but stale, older than 6h)
 *mild, driven, unsettled*
 
