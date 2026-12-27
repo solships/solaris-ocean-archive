@@ -1,8 +1,8 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-27 10:30 local / 2026-12-27 10:30 UTC*
+*Last fetched: 2026-12-27 11:00 local / 2026-12-27 11:00 UTC*
 
 ### Northeast Pacific
-waves 5.0m avg, 6.2m max, water 16.5°C, moderate wind (7 m/s)
+waves 4.4m avg, 6.6m max, water 16.9°C, moderate wind (6 m/s)
 (1 further station reporting but stale, older than 6h)
 Salish Sea hydrophones: 28 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point in the last 24h
 *turbulent, mild, breathing, settled*
@@ -12,8 +12,8 @@ waves 2.2m avg, 5.1m max, water 21.3°C, wind 9 m/s, pressure 1015 hPa (via 217 
 *active, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-water 24.5°C, moderate wind (9 m/s)
-*warm, driven, settled*
+waves 3.4m avg, 3.6m max, water 24.3°C, moderate wind (9 m/s)
+*restless, warm, driven, settled*
 
 ### Southeast Pacific
 water 22.5°C, wind 7 m/s, pressure 1019 hPa (via 77 drifting and moored platforms, newest 11h ago)
@@ -24,12 +24,12 @@ waves 1.3m avg, 3.3m max, water 23.5°C, wind 5 m/s, pressure 1014 hPa (via 117 
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 0.9m avg, 1.2m max, water 11.1°C, moderate wind (9 m/s)
+waves 1.5m avg, 2.2m max, water 11.4°C, moderate wind (9 m/s)
 *steady, bracing, driven, settled*
 
 ### Tropical Atlantic
-waves 3.9m, water 26.3°C, moderate wind (6 m/s)
-*turbulent, tropical, breathing*
+waves 1.1m, water 26.3°C, moderate wind (6 m/s)
+*steady, tropical, breathing*
 
 ### South Atlantic
 moderate wind (6 m/s)
@@ -44,18 +44,18 @@ waves 1.8m avg, 2.2m max, water 11.4°C, wind 6 m/s, pressure 1004 hPa (via 161 
 *active, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
-water 4.8°C, strong wind (11 m/s)
+waves 2.6m, water 4.8°C, strong wind (11 m/s)
 (1 further station reporting but stale, older than 6h)
-*frigid, driven, storm-pressed*
+*restless, frigid, driven, storm-pressed*
 
 ### Mediterranean
-water 13.4°C, strong wind (12 m/s)
+water 13.4°C, strong wind (11 m/s)
 *bracing, driven, settled*
 
 ### Deep Pacific
-water 14.8°C, strong wind (12 m/s)
+waves 5.7m, water 14.8°C, strong wind (12 m/s)
 (1 further station reporting but stale, older than 6h)
-*mild, driven, unsettled*
+*turbulent, mild, driven, unsettled*
 
 ---
 
