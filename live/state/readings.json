@@ -1245,6 +1245,105 @@
           "pressure_avg": 1007.6
         }
       }
+    },
+    {
+      "timestamp": "2026-12-27T05:30:07.761074+00:00",
+      "regions": {
+        "northeast_pacific": {
+          "name": "Northeast Pacific",
+          "buoys_reporting": 11,
+          "buoys_total": 11,
+          "wave_height_avg": 4.27,
+          "wave_height_max": 6.4,
+          "water_temp_avg": 16.64,
+          "wind_speed_avg": 6.09,
+          "pressure_avg": 1021.1,
+          "tide_level": 0.2
+        },
+        "northwest_pacific": {
+          "name": "Northwest Pacific",
+          "buoys_reporting": 0,
+          "buoys_total": 0
+        },
+        "tropical_pacific": {
+          "name": "Tropical Pacific",
+          "buoys_reporting": 6,
+          "buoys_total": 6,
+          "water_temp_avg": 24.53,
+          "wind_speed_avg": 8.67,
+          "pressure_avg": 1021.0,
+          "tide_level": 0.15
+        },
+        "southeast_pacific": {
+          "name": "Southeast Pacific",
+          "buoys_reporting": 0,
+          "buoys_total": 0
+        },
+        "southwest_pacific": {
+          "name": "Southwest Pacific",
+          "buoys_reporting": 0,
+          "buoys_total": 0
+        },
+        "north_atlantic": {
+          "name": "North Atlantic",
+          "buoys_reporting": 7,
+          "buoys_total": 7,
+          "wave_height_avg": 1.5,
+          "wave_height_max": 1.5,
+          "water_temp_avg": 11.15,
+          "wind_speed_avg": 11.02,
+          "pressure_avg": 1024.9,
+          "tide_level": 0.95
+        },
+        "tropical_atlantic": {
+          "name": "Tropical Atlantic",
+          "buoys_reporting": 5,
+          "buoys_total": 5,
+          "water_temp_avg": 26.33,
+          "wind_speed_avg": 6.2,
+          "pressure_avg": 1017.7
+        },
+        "south_atlantic": {
+          "name": "South Atlantic",
+          "buoys_reporting": 1,
+          "buoys_total": 1,
+          "wind_speed_avg": 7.9
+        },
+        "indian_ocean": {
+          "name": "Indian Ocean",
+          "buoys_reporting": 0,
+          "buoys_total": 0
+        },
+        "southern_ocean": {
+          "name": "Southern Ocean",
+          "buoys_reporting": 0,
+          "buoys_total": 0
+        },
+        "arctic_bering": {
+          "name": "Arctic & Bering Sea",
+          "buoys_reporting": 5,
+          "buoys_total": 5,
+          "water_temp_avg": 4.85,
+          "wind_speed_avg": 10.25,
+          "pressure_avg": 998.4
+        },
+        "mediterranean": {
+          "name": "Mediterranean",
+          "buoys_reporting": 1,
+          "buoys_total": 1,
+          "water_temp_avg": 13.4,
+          "wind_speed_avg": 11.3,
+          "pressure_avg": 1030.3
+        },
+        "deep_pacific": {
+          "name": "Deep Pacific",
+          "buoys_reporting": 3,
+          "buoys_total": 3,
+          "water_temp_avg": 15.0,
+          "wind_speed_avg": 12.33,
+          "pressure_avg": 1007.6
+        }
+      }
     }
   ],
   "last_daily": null,
