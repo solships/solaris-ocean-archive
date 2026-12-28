@@ -132,86 +132,86 @@
     "age_hours": 0.8573507519444444
   },
   "northwest_pacific": {
-    "platforms": 216,
-    "observations": 11464,
+    "platforms": 217,
+    "observations": 11498,
     "metrics": {
       "ATMP": {
-        "avg": -6.036004056795134,
+        "avg": -0.8100153295861048,
         "max": 30.5,
         "min": -107.4,
-        "n": 1972
+        "n": 1957
       },
       "SLP": {
-        "avg": 1016.4730194319893,
-        "max": 1029.2,
+        "avg": 1017.2010362694296,
+        "max": 1114,
         "min": 1005,
-        "n": 1338
+        "n": 1351
       },
       "SST": {
-        "avg": 21.130544774374723,
+        "avg": 21.18536084851297,
         "max": 31.99,
         "min": 1.79,
-        "n": 4277
+        "n": 4337
       },
       "WINDSPD": {
-        "avg": 7.628996016474776,
-        "max": 23.165546,
+        "avg": 7.281223224110344,
+        "max": 25.224705,
         "min": 0,
-        "n": 2258
+        "n": 2248
       },
       "WVHT": {
-        "avg": 1.8002903026559591,
+        "avg": 1.6612024922118374,
         "max": 5,
-        "min": 0.2,
-        "n": 1619
+        "min": 0.3,
+        "n": 1605
       }
     },
     "platform_kinds": {
-      "MOORED BUOYS": 2868,
-      "DRIFTING BUOYS": 2696,
-      "MOORED BUOYS (GENERIC)": 2528,
-      "TIDE GAUGE STATIONS (GENERIC)": 1357
+      "MOORED BUOYS": 2840,
+      "DRIFTING BUOYS": 2777,
+      "MOORED BUOYS (GENERIC)": 2500,
+      "TIDE GAUGE STATIONS (GENERIC)": 1356
     },
-    "newest": "2026-12-27T16:30:00Z",
-    "age_hours": 1.5012309091666667
+    "newest": "2026-12-27T23:54:00Z",
+    "age_hours": 0.10289365916666667
   },
   "southeast_pacific": {
     "platforms": 83,
-    "observations": 2705,
+    "observations": 2756,
     "metrics": {
       "SLP": {
-        "avg": 1018.3453151618394,
+        "avg": 1017.8505016722393,
         "max": 1054.7,
-        "min": 1005.6,
-        "n": 587
+        "min": 1005.4,
+        "n": 598
       },
       "SST": {
-        "avg": 22.485440977248075,
-        "max": 31,
+        "avg": 22.48549711169927,
+        "max": 30,
         "min": 18.31,
-        "n": 1846
+        "n": 1889
       },
       "ATMP": {
-        "avg": 26.92362869198314,
+        "avg": 26.986919831223624,
         "max": 35.4,
         "min": 18,
         "n": 237
       },
       "WINDSPD": {
-        "avg": 7.4633853342857135,
-        "max": 13.384538,
+        "avg": 7.2962184625,
+        "max": 10.810588,
         "min": 2.5739496,
-        "n": 35
+        "n": 32
       }
     },
     "platform_kinds": {
-      "DRIFTING BUOYS": 1708,
-      "TROPICAL MOORED BUOYS": 483,
-      "DRIFTING BUOYS (GENERIC)": 269,
+      "DRIFTING BUOYS": 1762,
+      "TROPICAL MOORED BUOYS": 489,
+      "DRIFTING BUOYS (GENERIC)": 270,
       "MOORED BUOYS (GENERIC)": 96
     },
-    "newest": "2026-12-27T16:10:00Z",
-    "age_hours": 1.836292593888889
+    "newest": "2026-12-27T22:40:00Z",
+    "age_hours": 1.336899886111111
   },
   "southwest_pacific": {
     "platforms": 113,
