@@ -1,10 +1,10 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-28 02:30 local / 2026-12-28 02:30 UTC*
+*Last fetched: 2026-12-28 03:00 local / 2026-12-28 03:00 UTC*
 
 ### Northeast Pacific
-waves 4.4m, water 16.7°C, moderate wind (9 m/s)
+waves 3.9m, water 16.9°C, moderate wind (9 m/s)
 (1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 45 whale detections at Andrews Bay, Bush Point, Port Townsend in the last 24h
+Salish Sea hydrophones: 41 whale detections at Andrews Bay, Bush Point, Port Townsend in the last 24h
 *restless, mild, driven*
 
 ### Northwest Pacific
@@ -12,7 +12,7 @@ waves 1.7m avg, 5.0m max, water 21.2°C, wind 7 m/s, pressure 1017 hPa (via 217 
 *active, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-waves 3.5m, water 24.5°C, moderate wind (9 m/s)
+waves 3.6m avg, 4.0m max, water 24.2°C, moderate wind (9 m/s)
 *turbulent, warm, driven, settled*
 
 ### Southeast Pacific
@@ -28,8 +28,8 @@ waves 1.1m, water 11.2°C, moderate wind (8 m/s)
 *steady, bracing, driven, settled*
 
 ### Tropical Atlantic
-waves 2.0m avg, 2.2m max, water 26.2°C, moderate wind (8 m/s)
-*steady, tropical, driven*
+waves 2.4m, water 26.3°C, moderate wind (8 m/s)
+*restless, tropical, driven*
 
 ### South Atlantic
 moderate wind (6 m/s)
@@ -44,16 +44,16 @@ waves 1.6m avg, 1.9m max, water 11.6°C, wind 7 m/s, pressure 1004 hPa (via 164 
 *active, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
-waves 3.2m, water 4.8°C, moderate wind (9 m/s)
+waves 3.8m avg, 5.9m max, water 5.2°C, moderate wind (10 m/s)
 (1 further station reporting but stale, older than 6h)
-*restless, frigid, driven, storm-pressed*
+*turbulent, cold, driven, storm-pressed*
 
 ### Mediterranean
 water 13.5°C, moderate wind (10 m/s)
 *bracing, driven, settled*
 
 ### Deep Pacific
-waves 6.9m, water 14.9°C, strong wind (10 m/s)
+waves 6.1m avg, 6.8m max, water 14.9°C, strong wind (10 m/s)
 (1 further station reporting but stale, older than 6h)
 *turbulent, mild, driven, storm-pressed*
 
