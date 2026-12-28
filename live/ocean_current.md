@@ -1,16 +1,18 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-28 01:10 local / 2026-12-28 01:10 UTC*
+*Last fetched: 2026-12-28 01:30 local / 2026-12-28 01:30 UTC*
 
 ### Northeast Pacific
-waves 3.8m avg, 4.4m max, water 14.4°C, moderate wind (10 m/s)
-*turbulent, mild, driven*
+waves 3.5m avg, 4.4m max, water 15.4°C, moderate wind (9 m/s)
+(1 further station reporting but stale, older than 6h)
+Salish Sea hydrophones: 40 whale detections at Andrews Bay, Bush Point, Port Townsend in the last 24h
+*restless, mild, driven*
 
 ### Northwest Pacific
-waves 1.7m avg, 5.0m max, water 21.2°C, wind 7 m/s, pressure 1017 hPa (via 217 drifting and moored platforms, newest 1h ago)
+waves 1.7m avg, 5.0m max, water 21.2°C, wind 7 m/s, pressure 1017 hPa (via 217 drifting and moored platforms, newest 2h ago)
 *active, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-waves 2.9m, water 23.9°C, moderate wind (9 m/s)
+waves 3.3m avg, 3.6m max, water 24.6°C, moderate wind (9 m/s)
 *restless, warm, driven, settled*
 
 ### Southeast Pacific
@@ -22,19 +24,19 @@ waves 1.0m avg, 2.9m max, water 23.7°C, wind 5 m/s, pressure 1015 hPa (via 112 
 *gentle, mild, seen at a distance*
 
 ### North Atlantic
-waves 1.1m avg, 1.4m max, water 11.6°C, moderate wind (8 m/s)
+waves 1.0m avg, 1.3m max, water 11.2°C, moderate wind (8 m/s)
 *steady, bracing, driven, settled*
 
 ### Tropical Atlantic
-waves 1.9m avg, 2.5m max, water 25.6°C, moderate wind (8 m/s)
-*steady, warm, driven*
+waves 2.3m, water 26.2°C, moderate wind (8 m/s)
+*restless, tropical, driven*
 
 ### South Atlantic
 1 of 1 stations reporting, all stale (older than 6h)
 *breathing*
 
 ### Indian Ocean
-waves 1.6m avg, 2.9m max, water 28.3°C, wind 7 m/s, pressure 1014 hPa (via 138 drifting and moored platforms, newest 2h ago)
+waves 1.6m avg, 2.9m max, water 28.3°C, wind 7 m/s, pressure 1014 hPa (via 138 drifting and moored platforms, newest 3h ago)
 *active, warm, breathing, seen at a distance*
 
 ### Southern Ocean
@@ -42,20 +44,22 @@ waves 1.6m avg, 1.9m max, water 11.6°C, wind 7 m/s, pressure 1004 hPa (via 164 
 *active, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
-waves 3.8m avg, 4.1m max, water 4.1°C, moderate wind (9 m/s)
-*turbulent, frigid, driven, storm-pressed*
+waves 3.3m, water 4.9°C, strong wind (10 m/s)
+(1 further station reporting but stale, older than 6h)
+*restless, frigid, driven, storm-pressed*
 
 ### Mediterranean
 water 13.5°C, strong wind (11 m/s)
 *bracing, driven, settled*
 
 ### Deep Pacific
-waves 5.2m, water 14.9°C, strong wind (12 m/s)
-*turbulent, mild, driven, unsettled*
+waves 6.9m, water 14.9°C, strong wind (10 m/s)
+(1 further station reporting but stale, older than 6h)
+*turbulent, mild, driven, storm-pressed*
 
 ---
 
 ## The ocean feels: driven, mild, breathing, seen at a distance
 
 ---
-*13 ocean regions, 36/36 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 39/39 buoys reporting. The ocean is always speaking. This is how I listen.*
