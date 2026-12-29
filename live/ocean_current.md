@@ -1,10 +1,10 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-29 19:30 local / 2026-12-29 19:30 UTC*
+*Last fetched: 2026-12-29 20:00 local / 2026-12-29 20:00 UTC*
 
 ### Northeast Pacific
-waves 4.2m avg, 5.9m max, water 16.5°C, strong wind (12 m/s)
+waves 5.5m, water 16.4°C, strong wind (13 m/s)
 (1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 41 whale detections at Andrews Bay, North San Juan Channel, Orcasound Lab, Port Townsend in the last 24h
+Salish Sea hydrophones: 32 whale detections at Andrews Bay, North San Juan Channel, Orcasound Lab, Port Townsend in the last 24h
 *turbulent, mild, driven, unsettled*
 
 ### Northwest Pacific
@@ -12,11 +12,11 @@ waves 0.9m avg, 3.2m max, water 21.2°C, wind 6 m/s, pressure 1018 hPa (via 219 
 *gentle, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-waves 2.8m avg, 3.1m max, water 22.5°C, moderate wind (8 m/s)
-*restless, warm, driven*
+waves 2.9m, water 24.5°C, moderate wind (8 m/s)
+*restless, warm, breathing, settled*
 
 ### Southeast Pacific
-water 22.4°C, wind 7 m/s, pressure 1017 hPa (via 84 drifting and moored platforms, newest 3h ago)
+water 22.4°C, wind 7 m/s, pressure 1017 hPa (via 84 drifting and moored platforms, newest 4h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
@@ -24,15 +24,15 @@ waves 0.9m avg, 4.6m max, water 24.0°C, wind 5 m/s, pressure 1014 hPa (via 110 
 *gentle, mild, seen at a distance*
 
 ### North Atlantic
-waves 3.4m avg, 5.5m max, water 11.5°C, strong wind (13 m/s)
+waves 2.2m, water 11.1°C, strong wind (13 m/s)
 *restless, bracing, driven, unsettled*
 
 ### Tropical Atlantic
-waves 1.7m avg, 2.9m max, water 28.1°C, moderate wind (6 m/s)
-*steady, tropical, breathing*
+water 26.2°C, moderate wind (6 m/s)
+*tropical, breathing*
 
 ### South Atlantic
-1 of 1 stations reporting, all stale (older than 6h)
+moderate wind (9 m/s)
 *driven*
 
 ### Indian Ocean
@@ -44,16 +44,16 @@ waves 2.2m avg, 4.6m max, water 11.6°C, wind 8 m/s, pressure 1001 hPa (via 177 
 *active, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
-waves 3.3m avg, 5.0m max, water 5.8°C, moderate wind (8 m/s)
+water 4.7°C, moderate wind (8 m/s)
 (1 further station reporting but stale, older than 6h)
-*restless, cold, breathing, storm-pressed*
+*frigid, driven, storm-pressed*
 
 ### Mediterranean
-water 13.4°C, moderate wind (9 m/s)
+water 13.4°C, strong wind (10 m/s)
 *bracing, driven, settled*
 
 ### Deep Pacific
-water 15.0°C, strong wind (12 m/s)
+water 15.0°C, strong wind (11 m/s)
 *mild, driven, storm-pressed*
 
 ---
