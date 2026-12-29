@@ -1,10 +1,8 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-29 23:29 local / 2026-12-29 23:29 UTC*
+*Last fetched: 2026-12-29 23:30 local / 2026-12-29 23:30 UTC*
 
 ### Northeast Pacific
 waves 5.2m avg, 5.9m max, water 16.4°C, strong wind (12 m/s)
-(1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 30 whale detections at Andrews Bay, North San Juan Channel, Orcasound Lab, Port Townsend in the last 24h
 *turbulent, mild, driven, storm-pressed*
 
 ### Northwest Pacific
@@ -16,7 +14,7 @@ waves 2.5m, water 24.5°C, moderate wind (8 m/s)
 *restless, warm, driven*
 
 ### Southeast Pacific
-water 22.4°C, wind 7 m/s, pressure 1017 hPa (via 85 drifting and moored platforms, newest 1h ago)
+water 22.4°C, wind 7 m/s, pressure 1017 hPa (via 85 drifting and moored platforms, newest 2h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
@@ -36,7 +34,7 @@ moderate wind (9 m/s)
 *driven*
 
 ### Indian Ocean
-waves 1.7m avg, 2.8m max, water 28.4°C, wind 7 m/s, pressure 1014 hPa (via 155 drifting and moored platforms, newest 1h ago)
+waves 1.7m avg, 2.8m max, water 28.4°C, wind 7 m/s, pressure 1014 hPa (via 155 drifting and moored platforms, newest 2h ago)
 *active, warm, breathing, seen at a distance*
 
 ### Southern Ocean
@@ -45,7 +43,6 @@ waves 2.9m avg, 4.9m max, water 11.5°C, wind 7 m/s, pressure 1002 hPa (via 181 
 
 ### Arctic & Bering Sea
 waves 3.7m avg, 4.9m max, water 4.6°C, moderate wind (8 m/s)
-(1 further station reporting but stale, older than 6h)
 *turbulent, frigid, breathing, storm-pressed*
 
 ### Mediterranean
@@ -61,4 +58,4 @@ waves 6.5m, water 14.9°C, moderate wind (9 m/s)
 ## The ocean feels: driven, breathing, mild, seen at a distance
 
 ---
-*13 ocean regions, 38/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 36/36 buoys reporting. The ocean is always speaking. This is how I listen.*
