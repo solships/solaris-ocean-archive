@@ -1,11 +1,11 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-29 05:30 local / 2026-12-29 05:30 UTC*
+*Last fetched: 2026-12-29 06:00 local / 2026-12-29 06:00 UTC*
 
 ### Northeast Pacific
-waves 3.2m avg, 4.4m max, water 16.3°C, moderate wind (6 m/s)
+water 16.4°C, moderate wind (6 m/s)
 (1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 49 whale detections at Andrews Bay, North San Juan Channel, Orcasound Lab, Port Townsend in the last 24h
-*restless, mild, breathing, unsettled*
+Salish Sea hydrophones: 48 whale detections at Andrews Bay, North San Juan Channel, Orcasound Lab, Port Townsend in the last 24h
+*steady, mild, breathing, unsettled*
 
 ### Northwest Pacific
 waves 1.2m avg, 3.8m max, water 21.2°C, wind 6 m/s, pressure 1019 hPa (via 220 drifting and moored platforms, newest 6h ago)
@@ -16,7 +16,7 @@ water 24.6°C, moderate wind (9 m/s)
 *warm, driven, settled*
 
 ### Southeast Pacific
-water 22.4°C, wind 7 m/s, pressure 1017 hPa (via 79 drifting and moored platforms, newest 6h ago)
+water 22.4°C, wind 7 m/s, pressure 1017 hPa (via 79 drifting and moored platforms, newest 7h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
@@ -24,7 +24,7 @@ waves 0.9m avg, 3.8m max, water 23.8°C, wind 5 m/s, pressure 1015 hPa (via 111 
 *gentle, mild, seen at a distance*
 
 ### North Atlantic
-waves 3.7m, water 11.1°C, moderate wind (9 m/s)
+waves 3.8m, water 11.1°C, moderate wind (10 m/s)
 *turbulent, bracing, driven, unsettled*
 
 ### Tropical Atlantic
@@ -49,12 +49,24 @@ water 4.8°C, strong wind (10 m/s)
 *frigid, driven, storm-pressed*
 
 ### Mediterranean
-water 13.5°C, moderate wind (7 m/s)
-*bracing, breathing, settled*
+water 13.5°C, moderate wind (8 m/s)
+*bracing, driven, settled*
 
 ### Deep Pacific
-water 14.9°C, strong wind (11 m/s)
+water 14.9°C, strong wind (12 m/s)
 *mild, driven, storm-pressed*
+
+### Reefs (thermal stress)
+- Great Barrier Reef · Far North: DHW 2.0 · BAA 2 · warning
+- Chagos · Diego Garcia: DHW 0.8 · BAA 2 · warning
+- Raja Ampat · Indonesia: DHW 1.4 · BAA 1 · watch
+- Palau · Rock Islands: DHW 1.2 · BAA 1 · watch
+- Great Barrier Reef · Central: DHW 0.0 · BAA 1 · watch
+- Belize Barrier Reef · Central: DHW 1.7 · BAA 0 · no stress
+- Hawaii · Maui West: DHW 0.0 · BAA 0 · no stress
+- Florida Keys · Middle: DHW 0.0 · BAA 0 · no stress
+- Maldives · Ari Atoll: DHW 0.0 · BAA 0 · no stress
+- Red Sea · Gulf of Aqaba: DHW 0.0 · BAA 0 · no stress
 
 ---
 
