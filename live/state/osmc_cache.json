@@ -1,47 +1,47 @@
 {
   "indian_ocean": {
-    "platforms": 155,
-    "observations": 2657,
+    "platforms": 149,
+    "observations": 2007,
     "metrics": {
       "SLP": {
-        "avg": 1014.1896057347674,
+        "avg": 1014.2751181102356,
         "max": 1026,
         "min": 1002,
-        "n": 837
+        "n": 635
       },
       "SST": {
-        "avg": 28.40758222584538,
+        "avg": 28.45891725937502,
         "max": 35.94,
         "min": 18,
-        "n": 828
+        "n": 640
       },
       "ATMP": {
-        "avg": 27.70299065420561,
+        "avg": 28.050626566416046,
         "max": 44.7,
         "min": 15,
-        "n": 535
+        "n": 399
       },
       "WINDSPD": {
-        "avg": 6.51727108262109,
+        "avg": 6.451063022868216,
         "max": 99,
         "min": 0,
-        "n": 351
+        "n": 258
       },
       "WVHT": {
-        "avg": 1.652075471698113,
-        "max": 2.83,
-        "min": 0.2,
-        "n": 106
+        "avg": 1.6449333333333336,
+        "max": 2.68,
+        "min": 0.23,
+        "n": 75
       }
     },
     "platform_kinds": {
-      "VOLUNTEER OBSERVING SHIPS": 816,
-      "MOORED BUOYS (GENERIC)": 578,
-      "DRIFTING BUOYS": 500,
-      "DRIFTING BUOYS (GENERIC)": 385
+      "VOLUNTEER OBSERVING SHIPS": 586,
+      "MOORED BUOYS (GENERIC)": 421,
+      "DRIFTING BUOYS": 411,
+      "DRIFTING BUOYS (GENERIC)": 274
     },
-    "newest": "2026-12-29T22:00:00Z",
-    "age_hours": 1.4865243233333334
+    "newest": "2026-12-29T23:59:00Z",
+    "age_hours": 6.107446297777777
   },
   "tropical_atlantic": {
     "platforms": 356,
@@ -132,173 +132,173 @@
     "age_hours": 0.8573507519444444
   },
   "northwest_pacific": {
-    "platforms": 219,
-    "observations": 11745,
+    "platforms": 214,
+    "observations": 9361,
     "metrics": {
       "ATMP": {
-        "avg": 9.371232204221883,
+        "avg": 9.788839848675913,
         "max": 32,
-        "min": -100.4,
-        "n": 2037
+        "min": -100.1,
+        "n": 1586
       },
       "SLP": {
-        "avg": 1017.6610035842297,
+        "avg": 1017.4089867841401,
         "max": 1110,
         "min": 1005,
-        "n": 1395
+        "n": 1135
       },
       "SST": {
-        "avg": 21.26928377767756,
+        "avg": 21.411126327557295,
         "max": 35.94,
-        "min": 3.87,
-        "n": 4426
+        "min": 3.6,
+        "n": 3578
       },
       "WINDSPD": {
-        "avg": 5.364378748905441,
-        "max": 21.621176,
+        "avg": 5.046773433833311,
+        "max": 20.076807,
         "min": 0,
-        "n": 2284
+        "n": 1800
       },
       "WVHT": {
-        "avg": 0.843468496568932,
+        "avg": 0.8032408874801885,
         "max": 3.5,
         "min": 0,
-        "n": 1603
+        "n": 1262
       }
     },
     "platform_kinds": {
-      "MOORED BUOYS": 2802,
-      "DRIFTING BUOYS": 2741,
-      "MOORED BUOYS (GENERIC)": 2572,
-      "TIDE GAUGE STATIONS (GENERIC)": 1632
+      "DRIFTING BUOYS": 2253,
+      "MOORED BUOYS": 2168,
+      "MOORED BUOYS (GENERIC)": 2029,
+      "TIDE GAUGE STATIONS (GENERIC)": 1338
     },
-    "newest": "2026-12-29T23:54:00Z",
-    "age_hours": -0.4185927772222222
+    "newest": "2026-12-29T23:59:00Z",
+    "age_hours": 6.106432684166667
   },
   "southeast_pacific": {
-    "platforms": 85,
-    "observations": 2757,
+    "platforms": 82,
+    "observations": 2268,
     "metrics": {
       "SLP": {
-        "avg": 1017.1745393634839,
+        "avg": 1017.4181443298964,
         "max": 1054.7,
-        "min": 1005,
-        "n": 597
+        "min": 1005.1,
+        "n": 485
       },
       "SST": {
-        "avg": 22.40200424178159,
+        "avg": 22.397077217613298,
         "max": 32,
         "min": 18.55,
-        "n": 1886
+        "n": 1567
       },
       "ATMP": {
-        "avg": 26.904255319148945,
-        "max": 40.4,
-        "min": 19.3,
-        "n": 235
+        "avg": 26.849468085106377,
+        "max": 37,
+        "min": 20.4,
+        "n": 188
       },
       "WINDSPD": {
-        "avg": 7.024869579487179,
+        "avg": 7.322893078571426,
         "max": 10.295798,
-        "min": 2,
-        "n": 39
+        "min": 2.5739496,
+        "n": 28
       }
     },
     "platform_kinds": {
-      "DRIFTING BUOYS": 1761,
-      "TROPICAL MOORED BUOYS": 486,
-      "DRIFTING BUOYS (GENERIC)": 270,
-      "MOORED BUOYS (GENERIC)": 92
+      "DRIFTING BUOYS": 1454,
+      "TROPICAL MOORED BUOYS": 399,
+      "DRIFTING BUOYS (GENERIC)": 230,
+      "MOORED BUOYS (GENERIC)": 68
     },
-    "newest": "2026-12-29T22:00:00Z",
-    "age_hours": 1.4820465341666667
+    "newest": "2026-12-29T23:50:00Z",
+    "age_hours": 6.256724906944444
   },
   "southwest_pacific": {
-    "platforms": 107,
-    "observations": 9729,
+    "platforms": 106,
+    "observations": 7929,
     "metrics": {
       "SLP": {
-        "avg": 1013.3075256556443,
+        "avg": 1012.8018465909081,
         "max": 1030.4,
         "min": 991.2,
-        "n": 877
+        "n": 704
       },
       "SST": {
-        "avg": 23.98437246653913,
+        "avg": 24.00764624911417,
         "max": 35.94,
-        "min": 8.61,
-        "n": 7292
+        "min": 8.58,
+        "n": 5925
       },
       "WINDSPD": {
-        "avg": 4.4810974515151525,
+        "avg": 4.55255437184466,
         "max": 14.414117,
         "min": 0.5147899,
-        "n": 132
+        "n": 103
       },
       "WVHT": {
-        "avg": 0.965080721747388,
+        "avg": 0.9819311875693683,
         "max": 4.94,
-        "min": 0.19,
-        "n": 1053
+        "min": 0.14,
+        "n": 901
       },
       "ATMP": {
-        "avg": 23.838133333333328,
+        "avg": 23.94493243243243,
         "max": 41.6,
-        "min": 13.9,
-        "n": 375
+        "min": 14,
+        "n": 296
       }
     },
     "platform_kinds": {
-      "TIDE GAUGE STATIONS (GENERIC)": 5880,
-      "DRIFTING BUOYS": 1190,
-      "MOORED BUOYS (GENERIC)": 1053,
-      "VOLUNTEER OBSERVING SHIPS": 963
+      "TIDE GAUGE STATIONS (GENERIC)": 4780,
+      "DRIFTING BUOYS": 966,
+      "MOORED BUOYS (GENERIC)": 901,
+      "VOLUNTEER OBSERVING SHIPS": 762
     },
-    "newest": "2026-12-29T22:50:00Z",
-    "age_hours": 0.6492530455555555
+    "newest": "2026-12-29T23:59:00Z",
+    "age_hours": 6.107112681666666
   },
   "southern_ocean": {
-    "platforms": 181,
-    "observations": 6889,
+    "platforms": 170,
+    "observations": 5615,
     "metrics": {
-      "SST": {
-        "avg": 11.529585795355217,
-        "max": 19.93,
-        "min": -0.95599973,
-        "n": 4377
-      },
       "SLP": {
-        "avg": 1002.2080514530705,
-        "max": 1032.4,
-        "min": 968.6,
-        "n": 2099
+        "avg": 1002.9597781669582,
+        "max": 1033.3,
+        "min": 969.7,
+        "n": 1713
+      },
+      "SST": {
+        "avg": 11.493625778896327,
+        "max": 19.93,
+        "min": -0.61,
+        "n": 3570
       },
       "WVHT": {
-        "avg": 2.883928571428572,
+        "avg": 3.38125,
         "max": 4.94,
-        "min": 1.52,
-        "n": 28
-      },
-      "WINDSPD": {
-        "avg": 7.477746019230771,
-        "max": 19,
-        "min": 0.5147899,
-        "n": 78
+        "min": 1.69,
+        "n": 24
       },
       "ATMP": {
-        "avg": 7.717915309446256,
+        "avg": 7.506557377049184,
         "max": 25.2,
         "min": -2.8,
-        "n": 307
+        "n": 244
+      },
+      "WINDSPD": {
+        "avg": 7.065435793750001,
+        "max": 18.017647,
+        "min": 0.5147899,
+        "n": 64
       }
     },
     "platform_kinds": {
-      "DRIFTING BUOYS": 4617,
-      "TIDE GAUGE STATIONS (GENERIC)": 1174,
-      "VOLUNTEER OBSERVING SHIPS": 671,
-      "ICE BUOYS": 230
+      "DRIFTING BUOYS": 3780,
+      "TIDE GAUGE STATIONS (GENERIC)": 956,
+      "VOLUNTEER OBSERVING SHIPS": 532,
+      "ICE BUOYS": 189
     },
-    "newest": "2026-12-29T22:50:00Z",
-    "age_hours": 0.6537565569444445
+    "newest": "2026-12-29T23:59:00Z",
+    "age_hours": 6.107835119444444
   }
 }
