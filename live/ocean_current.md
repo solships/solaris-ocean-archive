@@ -1,11 +1,11 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-30 02:30 local / 2026-12-30 02:30 UTC*
+*Last fetched: 2026-12-30 03:00 local / 2026-12-30 03:00 UTC*
 
 ### Northeast Pacific
-waves 5.4m, water 16.4°C, moderate wind (10 m/s)
+water 16.3°C, moderate wind (8 m/s)
 (1 further station reporting but stale, older than 6h)
 Salish Sea hydrophones: 22 whale detections at Andrews Bay, North San Juan Channel, Orcasound Lab, Port Townsend in the last 24h
-*turbulent, mild, driven, storm-pressed*
+*steady, mild, driven, storm-pressed*
 
 ### Northwest Pacific
 waves 0.8m avg, 3.5m max, water 21.3°C, wind 5 m/s, pressure 1018 hPa (via 219 drifting and moored platforms, newest 3h ago)
@@ -13,7 +13,7 @@ waves 0.8m avg, 3.5m max, water 21.3°C, wind 5 m/s, pressure 1018 hPa (via 219 
 
 ### Tropical Pacific
 water 24.5°C, moderate wind (8 m/s)
-*warm, driven*
+*warm, breathing*
 
 ### Southeast Pacific
 water 22.4°C, wind 7 m/s, pressure 1017 hPa (via 85 drifting and moored platforms, newest 5h ago)
@@ -24,12 +24,12 @@ waves 1.0m avg, 4.9m max, water 24.0°C, wind 4 m/s, pressure 1013 hPa (via 107 
 *gentle, mild, seen at a distance*
 
 ### North Atlantic
-waves 1.5m, water 11.1°C, strong wind (11 m/s)
+waves 1.5m, water 11.0°C, strong wind (11 m/s)
 *steady, bracing, driven, unsettled*
 
 ### Tropical Atlantic
-water 26.3°C, moderate wind (5 m/s)
-*tropical, breathing*
+waves 2.9m, water 26.3°C, moderate wind (6 m/s)
+*restless, tropical, breathing*
 
 ### South Atlantic
 moderate wind (8 m/s)
@@ -44,17 +44,17 @@ waves 2.9m avg, 4.9m max, water 11.5°C, wind 7 m/s, pressure 1002 hPa (via 181 
 *powerful, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
-water 4.7°C, moderate wind (7 m/s)
+water 4.8°C, moderate wind (9 m/s)
 (1 further station reporting but stale, older than 6h)
-*frigid, breathing, storm-pressed*
+*frigid, driven, storm-pressed*
 
 ### Mediterranean
-water 13.4°C, strong wind (13 m/s)
+water 13.4°C, strong wind (12 m/s)
 *bracing, driven*
 
 ### Deep Pacific
-water 14.9°C, strong wind (10 m/s)
-*mild, driven, storm-pressed*
+waves 6.4m, water 14.9°C, moderate wind (9 m/s)
+*turbulent, mild, driven, storm-pressed*
 
 ---
 
