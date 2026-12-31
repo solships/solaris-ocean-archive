@@ -1,22 +1,22 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-31 01:34 local / 2026-12-31 01:34 UTC*
+*Last fetched: 2026-12-31 02:00 local / 2026-12-31 02:00 UTC*
 
 ### Northeast Pacific
-waves 4.5m avg, 5.2m max, water 16.0°C, strong wind (10 m/s)
+water 16.3°C, moderate wind (10 m/s)
 (1 further station reporting but stale, older than 6h)
 Salish Sea hydrophones: 72 whale detections at Andrews Bay, Beach Camp at Sunset Bay, North San Juan Channel, Port Townsend in the last 24h
-*turbulent, mild, driven, unsettled*
+*steady, mild, driven, unsettled*
 
 ### Northwest Pacific
-waves 0.6m avg, 3.7m max, water 21.2°C, wind 4 m/s, pressure 1016 hPa (via 225 drifting and moored platforms, newest 5h ago)
+waves 0.6m avg, 3.7m max, water 21.2°C, wind 4 m/s, pressure 1016 hPa (via 225 drifting and moored platforms, newest 6h ago)
 *gentle, mild, seen at a distance*
 
 ### Tropical Pacific
-waves 2.7m avg, 3.1m max, water 24.2°C, moderate wind (9 m/s)
+waves 2.5m, water 24.4°C, moderate wind (9 m/s)
 *restless, warm, driven*
 
 ### Southeast Pacific
-water 22.5°C, wind 8 m/s, pressure 1018 hPa (via 84 drifting and moored platforms, newest 5h ago)
+water 22.5°C, wind 8 m/s, pressure 1018 hPa (via 84 drifting and moored platforms, newest 6h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
@@ -40,12 +40,11 @@ waves 1.5m avg, 2.5m max, water 28.3°C, wind 7 m/s, pressure 1014 hPa (via 143 
 *active, warm, breathing, seen at a distance*
 
 ### Southern Ocean
-waves 4.4m avg, 5.7m max, water 11.4°C, wind 8 m/s, pressure 1004 hPa (via 169 drifting and moored platforms, newest 4h ago)
+waves 4.4m avg, 5.7m max, water 11.4°C, wind 8 m/s, pressure 1004 hPa (via 169 drifting and moored platforms, newest 5h ago)
 *massive, cool, breathing, seen at a distance*
 
 ### Arctic & Bering Sea
 waves 4.5m avg, 6.6m max, water 4.8°C, moderate wind (10 m/s)
-(1 further station reporting but stale, older than 6h)
 *turbulent, frigid, driven, storm-pressed*
 
 ### Mediterranean
@@ -61,4 +60,4 @@ waves 6.4m, water 14.8°C, moderate wind (9 m/s)
 ## The ocean feels: breathing, mild, driven, seen at a distance
 
 ---
-*13 ocean regions, 38/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 37/37 buoys reporting. The ocean is always speaking. This is how I listen.*
