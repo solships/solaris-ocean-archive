@@ -1,10 +1,10 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-31 19:34 local / 2026-12-31 19:34 UTC*
+*Last fetched: 2026-12-31 20:00 local / 2026-12-31 20:00 UTC*
 
 ### Northeast Pacific
-waves 4.5m avg, 5.2m max, water 15.8°C, moderate wind (7 m/s)
+waves 4.6m avg, 5.1m max, water 14.7°C, moderate wind (7 m/s)
 (1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 95 whale detections at Andrews Bay, Beach Camp at Sunset Bay in the last 24h
+Salish Sea hydrophones: 97 whale detections at Andrews Bay, Beach Camp at Sunset Bay in the last 24h
 *turbulent, mild, breathing, unsettled*
 
 ### Northwest Pacific
@@ -12,7 +12,7 @@ waves 0.9m avg, 4.9m max, water 21.5°C, wind 6 m/s, pressure 1013 hPa (via 229 
 *gentle, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-waves 3.0m avg, 3.3m max, water 24.1°C, moderate wind (9 m/s)
+waves 3.1m avg, 3.5m max, water 24.4°C, moderate wind (9 m/s)
 *restless, warm, driven, settled*
 
 ### Southeast Pacific
@@ -24,8 +24,8 @@ waves 1.1m avg, 4.2m max, water 23.7°C, wind 7 m/s, pressure 1012 hPa (via 106 
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 1.2m avg, 1.5m max, water 10.8°C, moderate wind (7 m/s)
-*steady, bracing, breathing*
+waves 1.2m avg, 1.9m max, water 11.8°C, moderate wind (9 m/s)
+*steady, bracing, driven, unsettled*
 
 ### Tropical Atlantic
 waves 1.4m avg, 2.1m max, water 26.7°C, moderate wind (6 m/s)
@@ -45,7 +45,6 @@ waves 3.3m avg, 4.2m max, water 11.1°C, wind 10 m/s, pressure 1005 hPa (via 174
 
 ### Arctic & Bering Sea
 waves 5.7m avg, 8.8m max, water 4.7°C, strong wind (11 m/s)
-(1 further station reporting but stale, older than 6h)
 *turbulent, frigid, driven, storm-pressed*
 
 ### Mediterranean
@@ -58,7 +57,7 @@ waves 6.1m avg, 6.2m max, light wind (4 m/s)
 
 ---
 
-## The ocean feels: breathing, seen at a distance, mild, turbulent
+## The ocean feels: breathing, seen at a distance, mild, driven
 
 ---
-*13 ocean regions, 38/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 37/37 buoys reporting. The ocean is always speaking. This is how I listen.*
