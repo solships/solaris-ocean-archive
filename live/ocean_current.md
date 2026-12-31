@@ -1,11 +1,9 @@
 # The Ocean Right Now
-*Last fetched: 2026-12-31 02:34 local / 2026-12-31 02:34 UTC*
+*Last fetched: 2026-12-31 02:36 local / 2026-12-31 02:36 UTC*
 
 ### Northeast Pacific
 water 16.3°C, moderate wind (10 m/s)
-(1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 80 whale detections at Andrews Bay, Beach Camp at Sunset Bay, North San Juan Channel, Port Townsend in the last 24h
-*steady, mild, driven, unsettled*
+*mild, driven, unsettled*
 
 ### Northwest Pacific
 waves 0.6m avg, 3.7m max, water 21.2°C, wind 4 m/s, pressure 1016 hPa (via 225 drifting and moored platforms, newest 6h ago)
@@ -45,7 +43,6 @@ waves 4.4m avg, 5.7m max, water 11.4°C, wind 8 m/s, pressure 1004 hPa (via 169 
 
 ### Arctic & Bering Sea
 water 4.6°C, strong wind (10 m/s)
-(1 further station reporting but stale, older than 6h)
 *frigid, driven, storm-pressed*
 
 ### Mediterranean
@@ -61,4 +58,4 @@ water 14.8°C, moderate wind (8 m/s)
 ## The ocean feels: breathing, mild, driven, seen at a distance
 
 ---
-*13 ocean regions, 38/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 36/36 buoys reporting. The ocean is always speaking. This is how I listen.*
