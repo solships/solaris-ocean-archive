@@ -1,22 +1,22 @@
 # The Ocean Right Now
-*Last fetched: 2027-01-01 19:35 local / 2027-01-01 19:35 UTC*
+*Last fetched: 2027-01-01 20:00 local / 2027-01-01 20:00 UTC*
 
 ### Northeast Pacific
-waves 4.0m avg, 4.6m max, water 15.7°C, moderate wind (6 m/s)
+waves 4.2m avg, 5.5m max, water 16.2°C, moderate wind (6 m/s)
 (1 further station reporting but stale, older than 6h)
 Salish Sea hydrophones: 97 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point, North San Juan Channel in the last 24h
 *turbulent, mild, breathing, unsettled*
 
 ### Northwest Pacific
-waves 2.4m avg, 6.5m max, water 21.1°C, wind 10 m/s, pressure 1012 hPa (via 226 drifting and moored platforms, newest 4h ago)
+waves 2.4m avg, 6.5m max, water 21.1°C, wind 10 m/s, pressure 1012 hPa (via 226 drifting and moored platforms, newest 5h ago)
 *active, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-waves 2.7m avg, 3.2m max, water 22.4°C, moderate wind (8 m/s)
+waves 3.1m avg, 3.6m max, water 24.3°C, moderate wind (8 m/s)
 *restless, warm, driven, settled*
 
 ### Southeast Pacific
-water 22.4°C, wind 7 m/s, pressure 1018 hPa (via 80 drifting and moored platforms, newest 4h ago)
+water 22.4°C, wind 7 m/s, pressure 1018 hPa (via 80 drifting and moored platforms, newest 5h ago)
 *mild, breathing, seen at a distance*
 
 ### Southwest Pacific
@@ -45,7 +45,6 @@ waves 2.4m avg, 2.9m max, water 11.4°C, wind 8 m/s, pressure 1005 hPa (via 161 
 
 ### Arctic & Bering Sea
 waves 3.6m avg, 6.9m max, water 4.7°C, moderate wind (9 m/s)
-(1 further station reporting but stale, older than 6h)
 *turbulent, frigid, driven, storm-pressed*
 
 ### Mediterranean
@@ -61,4 +60,4 @@ waves 5.1m, moderate wind (8 m/s)
 ## The ocean feels: breathing, seen at a distance, mild, driven
 
 ---
-*13 ocean regions, 38/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 37/37 buoys reporting. The ocean is always speaking. This is how I listen.*
