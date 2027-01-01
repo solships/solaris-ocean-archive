@@ -1,0 +1,7 @@
+day,region_id,parameter,n,platforms,avg,min,max,p10,p50,p90,n_rejected,source,provenance,built_at
+2027-01-01,mediterranean,ATMP,273,66,12.5975,4.5,20.0,10.1,12.559992,15.4,1,osmc,archive_backfill,2027-01-01T10:13:51.726905+00:00
+2027-01-01,mediterranean,SLP,391,85,1017.1944,1003.2,1026.6,1010.1,1018.1,1022.9,1,osmc,archive_backfill,2027-01-01T10:13:51.726905+00:00
+2027-01-01,mediterranean,SSS,71,15,27.5716,0.0,41.7,0.099999994,37.98,38.35,2,osmc,archive_backfill,2027-01-01T10:13:51.726905+00:00
+2027-01-01,mediterranean,SST,213,45,15.7398,5.2,25.0,13.56,16.2,18.05,1,osmc,archive_backfill,2027-01-01T10:13:51.726905+00:00
+2027-01-01,mediterranean,WINDSPD,208,54,7.9021,0.0,26.1,1.4,8.2,15.0,1,osmc,archive_backfill,2027-01-01T10:13:51.726905+00:00
+2027-01-01,mediterranean,WVHT,6,1,3.715,3.3,4.21,3.3,3.54,4.21,0,osmc,archive_backfill,2027-01-01T10:13:51.726905+00:00

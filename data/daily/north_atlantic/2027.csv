@@ -1,0 +1,7 @@
+day,region_id,parameter,n,platforms,avg,min,max,p10,p50,p90,n_rejected,source,provenance,built_at
+2027-01-01,north_atlantic,ATMP,7567,279,4.7429,-10.7,25.7,0.7,3.9,8.499994,1460,osmc,archive_backfill,2027-01-01T10:13:41.499806+00:00
+2027-01-01,north_atlantic,SLP,9592,394,1021.1346,850.0,1036.0,1014.4,1024.2,1025.8,0,osmc,archive_backfill,2027-01-01T10:13:41.499806+00:00
+2027-01-01,north_atlantic,SSS,9,3,36.3078,35.65,36.92,35.65,36.49,36.92,0,osmc,archive_backfill,2027-01-01T10:13:41.499806+00:00
+2027-01-01,north_atlantic,SST,6794,344,10.2046,0.9,31.3,6.0,8.4,19.52,0,osmc,archive_backfill,2027-01-01T10:13:41.499806+00:00
+2027-01-01,north_atlantic,WINDSPD,7252,215,3.3709,0.0,22.300001,0.5147899,2.5739496,7.7218485,0,osmc,archive_backfill,2027-01-01T10:13:41.499806+00:00
+2027-01-01,north_atlantic,WVHT,877,64,1.2345,0.0,6.4,0.38,1.02,2.2,0,osmc,archive_backfill,2027-01-01T10:13:41.499806+00:00

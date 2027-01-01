@@ -1,0 +1,6 @@
+day,region_id,parameter,n,platforms,avg,min,max,p10,p50,p90,n_rejected,source,provenance,built_at
+2027-01-01,southeast_pacific,ATMP,65,10,26.2354,19.0,28.0,23.0,27.5,27.7,0,osmc,archive_backfill,2027-01-01T10:13:35.491907+00:00
+2027-01-01,southeast_pacific,SLP,156,23,1018.1231,1004.7,1054.7,1009.4,1015.9,1025.4,0,osmc,archive_backfill,2027-01-01T10:13:35.491907+00:00
+2027-01-01,southeast_pacific,SSS,1,1,35.576,35.576,35.576,35.576,35.576,35.576,0,osmc,archive_backfill,2027-01-01T10:13:35.491907+00:00
+2027-01-01,southeast_pacific,SST,483,67,22.3687,18.82,30.0,19.63,21.97,24.3,0,osmc,archive_backfill,2027-01-01T10:13:35.491907+00:00
+2027-01-01,southeast_pacific,WINDSPD,13,8,7.0132,4.633109,10.295798,4.633109,7.7218485,8.236638,0,osmc,archive_backfill,2027-01-01T10:13:35.491907+00:00
