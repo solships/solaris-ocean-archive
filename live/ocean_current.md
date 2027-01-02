@@ -1,19 +1,19 @@
 # The Ocean Right Now
-*Last fetched: 2027-01-02 05:34 local / 2027-01-02 05:34 UTC*
+*Last fetched: 2027-01-02 06:00 local / 2027-01-02 06:00 UTC*
 
 ### Northeast Pacific
-waves 4.4m avg, 5.7m max, water 16.5°C, moderate wind (9 m/s)
+water 16.3°C, moderate wind (9 m/s)
 (1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 100 whale detections at Andrews Bay, Beach Camp at Sunset Bay in the last 24h
-*turbulent, mild, driven, unsettled*
+Salish Sea hydrophones: 99 whale detections at Andrews Bay in the last 24h
+*steady, mild, driven, unsettled*
 
 ### Northwest Pacific
 waves 2.3m avg, 6.7m max, water 20.9°C, wind 9 m/s, pressure 1013 hPa (via 228 drifting and moored platforms, newest 6h ago)
 *active, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-waves 3.4m avg, 3.6m max, water 24.2°C, moderate wind (8 m/s)
-*restless, warm, driven, settled*
+water 24.3°C, moderate wind (8 m/s)
+*warm, breathing, settled*
 
 ### Southeast Pacific
 water 22.5°C, wind 6 m/s, pressure 1018 hPa (via 83 drifting and moored platforms, newest 6h ago)
@@ -45,7 +45,6 @@ waves 2.4m avg, 2.8m max, water 11.5°C, wind 9 m/s, pressure 1005 hPa (via 160 
 
 ### Arctic & Bering Sea
 water 4.4°C, moderate wind (8 m/s)
-(1 further station reporting but stale, older than 6h)
 *frigid, driven, storm-pressed*
 
 ### Mediterranean
@@ -61,4 +60,4 @@ water 14.5°C, moderate wind (6 m/s)
 ## The ocean feels: breathing, mild, seen at a distance, driven
 
 ---
-*13 ocean regions, 38/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 37/37 buoys reporting. The ocean is always speaking. This is how I listen.*
