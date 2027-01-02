@@ -1,19 +1,19 @@
 # The Ocean Right Now
-*Last fetched: 2027-01-02 00:30 local / 2027-01-02 00:30 UTC*
+*Last fetched: 2027-01-02 01:00 local / 2027-01-02 01:00 UTC*
 
 ### Northeast Pacific
-waves 4.4m avg, 5.0m max, water 16.2°C, moderate wind (8 m/s)
+waves 4.3m avg, 4.8m max, water 16.3°C, moderate wind (8 m/s)
 (1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 94 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point, North San Juan Channel in the last 24h
+Salish Sea hydrophones: 93 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point, North San Juan Channel in the last 24h
 *turbulent, mild, driven, unsettled*
 
 ### Northwest Pacific
-waves 2.5m avg, 6.7m max, water 21.0°C, wind 9 m/s, pressure 1013 hPa (via 228 drifting and moored platforms)
+waves 2.5m avg, 6.7m max, water 21.0°C, wind 9 m/s, pressure 1013 hPa (via 228 drifting and moored platforms, newest 1h ago)
 *powerful, mild, breathing, seen at a distance*
 
 ### Tropical Pacific
-waves 3.3m, water 24.3°C, moderate wind (8 m/s)
-*restless, warm, breathing*
+water 24.3°C, moderate wind (8 m/s)
+*warm, driven*
 
 ### Southeast Pacific
 water 22.5°C, wind 6 m/s, pressure 1018 hPa (via 81 drifting and moored platforms, newest 3h ago)
@@ -24,19 +24,19 @@ waves 1.3m avg, 3.8m max, water 23.8°C, wind 8 m/s, pressure 1013 hPa (via 109 
 *moderate, mild, breathing, seen at a distance*
 
 ### North Atlantic
-waves 0.8m, water 10.8°C, moderate wind (7 m/s)
+waves 0.9m, water 10.8°C, moderate wind (7 m/s)
 *steady, bracing, breathing*
 
 ### Tropical Atlantic
-water 26.6°C, moderate wind (6 m/s)
+water 26.6°C, moderate wind (5 m/s)
 *tropical, breathing*
 
 ### South Atlantic
-moderate wind (6 m/s)
+1 of 1 stations reporting, all stale (older than 6h)
 *breathing*
 
 ### Indian Ocean
-waves 1.3m avg, 1.9m max, water 28.7°C, wind 6 m/s, pressure 1013 hPa (via 143 drifting and moored platforms, newest 3h ago)
+waves 1.3m avg, 1.9m max, water 28.7°C, wind 6 m/s, pressure 1013 hPa (via 143 drifting and moored platforms, newest 4h ago)
 *moderate, warm, breathing, seen at a distance*
 
 ### Southern Ocean
