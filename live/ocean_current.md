@@ -1,10 +1,8 @@
 # The Ocean Right Now
-*Last fetched: 2027-01-02 08:40 local / 2027-01-02 08:40 UTC*
+*Last fetched: 2027-01-02 09:00 local / 2027-01-02 09:00 UTC*
 
 ### Northeast Pacific
 waves 4.5m avg, 5.6m max, water 16.3°C, strong wind (10 m/s)
-(1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 99 whale detections at Andrews Bay in the last 24h
 *turbulent, mild, driven, unsettled*
 
 ### Northwest Pacific
@@ -45,7 +43,6 @@ waves 2.4m avg, 2.8m max, water 11.5°C, wind 9 m/s, pressure 1005 hPa (via 160 
 
 ### Arctic & Bering Sea
 waves 3.4m avg, 4.8m max, water 4.7°C, moderate wind (7 m/s)
-(1 further station reporting but stale, older than 6h)
 *restless, frigid, breathing, storm-pressed*
 
 ### Mediterranean
@@ -56,21 +53,9 @@ water 13.2°C, strong wind (11 m/s)
 waves 4.8m avg, 5.2m max, water 14.5°C, moderate wind (6 m/s)
 *turbulent, mild, breathing*
 
-### Reefs (thermal stress)
-- Great Barrier Reef · Far North: DHW 2.0 · BAA 2 · warning
-- Chagos · Diego Garcia: DHW 0.8 · BAA 2 · warning
-- Great Barrier Reef · Central: DHW 0.0 · BAA 2 · warning
-- Raja Ampat · Indonesia: DHW 1.4 · BAA 1 · watch
-- Palau · Rock Islands: DHW 1.2 · BAA 1 · watch
-- Belize Barrier Reef · Central: DHW 1.7 · BAA 0 · no stress
-- Hawaii · Maui West: DHW 0.0 · BAA 0 · no stress
-- Florida Keys · Middle: DHW 0.0 · BAA 0 · no stress
-- Maldives · Ari Atoll: DHW 0.0 · BAA 0 · no stress
-- Red Sea · Gulf of Aqaba: DHW 0.0 · BAA 0 · no stress
-
 ---
 
 ## The ocean feels: breathing, mild, seen at a distance, driven
 
 ---
-*13 ocean regions, 38/39 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 36/36 buoys reporting. The ocean is always speaking. This is how I listen.*
