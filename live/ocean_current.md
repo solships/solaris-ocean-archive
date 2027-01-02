@@ -3,9 +3,7 @@
 
 ### Northeast Pacific
 waves 4.1m, water 16.3°C, moderate wind (9 m/s)
-(1 further station reporting but stale, older than 6h)
-Salish Sea hydrophones: 91 whale detections at Andrews Bay, Beach Camp at Sunset Bay, Bush Point, North San Juan Channel in the last 24h
-*restless, mild, driven, unsettled*
+*turbulent, mild, driven, unsettled*
 
 ### Northwest Pacific
 waves 2.5m avg, 6.7m max, water 21.0°C, wind 9 m/s, pressure 1013 hPa (via 228 drifting and moored platforms, newest 4h ago)
@@ -60,4 +58,4 @@ water 14.5°C, moderate wind (8 m/s)
 ## The ocean feels: breathing, mild, seen at a distance, driven
 
 ---
-*13 ocean regions, 37/37 buoys reporting. The ocean is always speaking. This is how I listen.*
+*13 ocean regions, 36/36 buoys reporting. The ocean is always speaking. This is how I listen.*
